@@ -1,0 +1,4725 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anatomía II · P2 | Entrenamiento</title><style>
+:root{color-scheme:dark;--bg:#101923;--panel:#172532;--line:#304457;--ink:#f1f6fb;--muted:#adc0ce;--accent:#70d7cb;--good:#87e4a2;--bad:#ffb3ad;--warn:#f4cd83}*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;color:var(--ink);background:var(--bg)}button,input,textarea,select{font:inherit}button,select{cursor:pointer}button:disabled{cursor:default;opacity:.45}button{border:1px solid var(--line);background:#203343;color:var(--ink);border-radius:9px;padding:10px 15px;font-weight:600}button:hover:not(:disabled){border-color:var(--accent)}button.primary{background:var(--accent);color:#102923;border-color:var(--accent)}button.danger{color:var(--bad)}a{color:var(--accent)}header{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#14202b}.brand{font-size:20px;font-weight:750;letter-spacing:-.03em}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.11em;font-weight:750;color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.container{max-width:1240px;margin:auto;padding:22px;display:grid;grid-template-columns:290px minmax(0,1fr);gap:22px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}.stack{display:grid;gap:12px}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(20px,3vw,29px);line-height:1.35}h2{font-size:19px}h3{font-size:15px}.metric{font-size:30px;line-height:1.2;font-weight:750;font-variant-numeric:tabular-nums}.bar{height:7px;background:#2b4052;border-radius:999px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .2s}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}.metrics>div{padding:13px;background:#14202b;border:1px solid var(--line);border-radius:10px}.cycles{display:grid;gap:9px}.cycle{border-top:1px solid var(--line);padding-top:8px}.blocks{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:6px}.block{padding:5px 0;border:1px solid var(--line);border-radius:6px;text-align:center;font-size:12px;color:var(--muted)}.block.done{color:var(--good);border-color:#477853;background:#18372d}.block.active{color:var(--accent);border:1px solid var(--accent);background:#1b3e40}.pill{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:20px;padding:3px 9px}.question{margin:19px 0}.options{display:grid;gap:9px}.option{display:flex;align-items:center;gap:12px;text-align:left;font-weight:500;min-height:52px;padding:12px 14px;width:100%;border-color:#35495b;background:#1b2b39}.option .letter{display:grid;place-items:center;min-width:28px;height:28px;background:#2c4253;border-radius:6px;font-weight:700}.option.sel{border-color:var(--accent);background:#224344}.option.right{border-color:var(--good);background:#1e3c30}.option.wrong{border-color:var(--bad);background:#492b30}.option:disabled{opacity:1}.feedback{border:1px solid var(--line);padding:16px;border-radius:10px;margin-top:16px;background:#142330}.feedback.good{border-color:#538e6a}.feedback.bad{border-color:#99636a}.goodtext{color:var(--good)}.badtext{color:var(--bad)}.warntext{color:var(--warn)}textarea,input[type=text]{width:100%;padding:12px;border:1px solid var(--line);color:var(--ink);background:#111e29;border-radius:8px;resize:vertical}textarea{min-height:95px}textarea:focus,input:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.actions button.primary{flex:1;min-width:130px}.source{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}.table{border-collapse:collapse;width:100%;font-size:13px}.table td,.table th{border-bottom:1px solid var(--line);padding:7px;text-align:left}.table td:last-child{text-align:right}details{margin-top:12px}summary{cursor:pointer;color:var(--muted)}.hidden{display:none}footer{padding:10px 22px 30px;max-width:1240px;margin:auto}.notice{border:1px solid #72613f;background:#2f2b25;border-radius:8px;padding:10px;margin-top:10px;font-size:14px}.nav{display:flex;gap:7px;flex-wrap:wrap}.nav button{padding:7px 10px;font-size:13px}.splash{padding:20px 0}.splash h1{font-size:34px}.tag{color:var(--muted);font-size:12px}.inline-input{min-height:70px}.timer{font-variant-numeric:tabular-nums}.mobileonly{display:none}@media(max-width:800px){.container{display:flex;flex-direction:column;padding:12px;gap:12px}.container aside{order:2}.panel{padding:14px}header{padding:14px}.metrics{gap:6px}.metrics>div{padding:9px}.metric{font-size:24px}.mobileonly{display:block}.option{padding:11px}.splash h1{font-size:27px}}@media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#f0f5f7;--panel:#fff;--line:#c9d6df;--ink:#152c3b;--muted:#516779;--accent:#087e73;--good:#176e39;--bad:#a73232;--warn:#895e12}header,.metrics>div,.feedback{background:#edf4f6}button,.option{background:#f3f7f9;color:var(--ink)}button.primary{color:white}.option .letter{background:#e0eaf0}.option.sel{background:#d7f2ee}.option.right{background:#e0f5e5}.option.wrong{background:#fbe3e2}.block.done{background:#e0f5e5}.block.active{background:#d7f2ee}.bar{background:#dce7ed}textarea,input[type=text]{background:white}.notice{background:#fff6dc}}
+</style></head><body><header><div><div class="eyebrow">Universidad Interamericana · Entrenamiento P2 · v2</div><div class="brand">Anatomía II</div></div><div><div class="small muted">Examen · viernes 27/11/2026 · 20:00</div><div class="timer" id="timer"></div></div><div class="nav"><button id="export">Exportar progreso</button><button id="import">Importar</button><button id="add">Añadir banco</button></div></header><div class="container"><aside class="stack"><section class="panel"><div class="eyebrow">Tu progreso</div><div class="row between"><div class="metric" id="progressText"></div><span class="small muted" id="total"></span></div><div class="bar"><i id="progressBar"></i></div><div class="small muted" id="statsLine" style="margin-top:8px"></div></section><section class="panel"><h2>Mapa de ciclos</h2><div class="cycles" id="map"></div></section><section class="panel"><h2>Temas para reforzar</h2><div id="weak" class="small muted">Aún sin respuestas.</div></section></aside><main><div class="metrics" id="metrics"></div><section class="panel" id="study" aria-live="polite"></section><section class="panel" style="margin-top:14px"><details><summary>Reglas, banco y fuentes</summary><div id="info" class="small" style="margin-top:10px"></div><button id="downloadBank" style="margin-top:10px">Exportar banco JSON</button><button id="reset" class="danger" style="margin-top:10px">Reiniciar progreso</button></details></section></main></div><footer class="small muted" id="saveStatus">Guardado local.</footer><input type="file" id="file" accept=".json,application/json" class="hidden"><script id="initial" type="application/json">{
+  "questions": [
+    {
+      "id": "PDF1 p1 ítem 4",
+      "topic": "Pared abdominal y región inguinal",
+      "prompt": "Durante una cirugía Ud. debe realizar una incisión en la hoja anterior de la vaina del músculo recto abdominal por encima de la arcada de Douglas, la mencionada estructura deriva de la aponeurosis de cuál músculo:",
+      "options": [
+        "Oblicuo externo del abdomen y transverso",
+        "Oclícuo interno del abdomen y tranverso",
+        "Oblicuo externo del abdomen y oblicuo interno del abdomen",
+        "Transverso y oblicuo externo"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "Por encima de la línea arqueada, la hoja anterior incluye el oblicuo externo y la lámina anterior del oblicuo interno.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p1 ítem 4",
+        "PDF1 p8 ítem 6"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK470204/",
+      "variants": [
+        {
+          "id": "PDF1 p8 ítem 6",
+          "prompt": "Durante una cirugía Ud. debe realizar una incisión en la hoja anterior de la vaina del músculo recto abdominal por encima de la arcada de Douglas, la mencionada estructura deriva de la aponeurosis de cuál músculo:",
+          "options": [
+            "Oblícuo externo del abdomen y transverso",
+            "Oclícuo interno del abdomen y tranverso",
+            "Oblícuo externo del abdomen y oblícuo interno del abdomen",
+            "Transverso y oblicuo externo"
+          ],
+          "correct": [
+            2
+          ],
+          "kind": "mc"
+        }
+      ]
+    },
+    {
+      "id": "PDF1 p2 ítem 6",
+      "topic": "Pared abdominal y región inguinal",
+      "prompt": "El músculos cremáster es dependencia del músculo oblicuo mayor y su vascularización está dada por la arteria funicular, rama de la arteria epigástrica inferior:",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "El cremáster deriva principalmente del oblicuo interno; su arteria procede de la epigástrica inferior.",
+      "kind": "vf",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p2 ítem 6"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK470204/",
+      "justify": true
+    },
+    {
+      "id": "PDF1 p3 ítem 5",
+      "topic": "Pared abdominal y región inguinal",
+      "prompt": "Músculo del abdomen que se expande en abanico y se dirige a la vez hacia abajo, adelante y medialmente:",
+      "options": [
+        "Músculo recto del abdomen",
+        "Músculo oblicuo externo",
+        "Músculo oblicuo interno",
+        "Músculo transverso"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "Las fibras del oblicuo externo se dirigen inferomedialmente, como al meter las manos en los bolsillos.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p3 ítem 5"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK470204/"
+    },
+    {
+      "id": "PDF1 p3 ítem 6",
+      "topic": "Pared abdominal y región inguinal",
+      "prompt": "La cinta fibrosa, extendida desde la espina iliaca anterior superior del ilion, hasta la espina púbica corresponde al:",
+      "options": [
+        "Ligamento reflejo de Colles",
+        "Ligamento inguinal",
+        "Línea alba",
+        "Tendón conjunto"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "El ligamento inguinal (Poupart) va de la EIAS al tubérculo púbico.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p3 ítem 6"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK470204/"
+    },
+    {
+      "id": "PDF1 p3 ítem 7",
+      "topic": "Pared abdominal y región inguinal",
+      "prompt": "Es una hoja fibrosa tendida entre el borde medial de los dos músculos rectos del abdomen. Se extiende desde el proceso xifoides, hasta la sínfisis pubiana.",
+      "options": [
+        "Línea semiluna",
+        "Línea arqueada",
+        "Línea alba",
+        "Ligamento inguinal"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "La línea alba une las aponeurosis en la línea media, desde xifoides al pubis.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p3 ítem 7",
+        "PDF1 p8 ítem 7"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK470204/",
+      "variants": [
+        {
+          "id": "PDF1 p8 ítem 7",
+          "prompt": "Es una hoja fibrosa tendida entre el borde medial de los dos músculos rectos del abdomen. Se extiende desde el proceso xifoides, hasta la sínfisis pubiana.",
+          "options": [
+            "Línea semiluna",
+            "Línea arqueada",
+            "Línea blanca",
+            "Ligamento inguinal"
+          ],
+          "correct": [
+            2
+          ],
+          "kind": "mc"
+        }
+      ]
+    },
+    {
+      "id": "PDF1 p5 ítem 4",
+      "topic": "Pared abdominal y región inguinal",
+      "prompt": "Sobre el músculo oblicuo mayor es correcto:",
+      "options": [
+        "Da origen al músculo cremáster",
+        "Su aponeurosis forma el tendón conjunto al unirse con la aponeurosis del músculo transverso del abdomen",
+        "De su aponeurosis se proyecta el ligamento inguinal",
+        "Sus fibras se disponen en forma vertical hasta la espina del pubis donde termina su inserción"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "El borde inferior de la aponeurosis del oblicuo externo forma el ligamento inguinal.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p5 ítem 4",
+        "Foto Central nº3"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK470204/",
+      "variants": [
+        {
+          "id": "Foto Central nº3",
+          "prompt": "Sobre el músculo oblicuo mayor es correcto:",
+          "options": [
+            "Da origen al músculo cremáster",
+            "Su aponeurosis forma el tendón conjunto al unirse con la aponeurosis del músculo transverso del abdomen",
+            "De su aponeurosis se proyecta el ligamento inguinal",
+            "Sus fibras se disponen en forma vertical hasta la espina del pubis donde termina su inserción"
+          ],
+          "correct": [
+            2
+          ],
+          "kind": "mc"
+        }
+      ]
+    },
+    {
+      "id": "PDF1 p5 ítem 6",
+      "topic": "Pared abdominal y región inguinal",
+      "prompt": "El abdomen se divide en 9 cuadrantes según las siguientes líneas ficticias:",
+      "options": [
+        "2 líneas verticales esternales, 2 líneas horizontales (superior: diafragma inferior: borde superior de las crestas ilíacas)",
+        "2 líneas verticales hemiclaviculares y hemiinguinales, 2 líneas horizontales (superior: 10° costilla e inferior: borde inferior del hueso coxal)",
+        "2 líneas verticales omóplatos, 2 líneas horizontales (superior: apéndice xifoides e inferior: pubis)",
+        "2 líneas verticales hemiclaviculares y hemiinguinal, 2 líneas horizontales (superior: 10° costilla e inferior: borde superior de las crestas ilíacas)"
+      ],
+      "correct": [
+        3
+      ],
+      "model": "",
+      "explain": "La cátedra usa líneas medioclaviculares, subcostal y una línea inferior a nivel de las crestas ilíacas.",
+      "kind": "mc",
+      "note": "Los planos inferiores varían según la convención; en Moore suele emplearse el plano transtubercular.",
+      "groups": [],
+      "source": [
+        "PDF1 p5 ítem 6"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK470204/"
+    },
+    {
+      "id": "PDF1 p7 ítem 3",
+      "topic": "Pared abdominal y región inguinal",
+      "prompt": "Examinando la región inguinal de un paciente, se observa que el ligamento inguinal es un punto de referencia fundamental. Esta estructura deriva de cual de las siguientes alternativas:",
+      "options": [
+        "Fascia superficial",
+        "Aponeurosis del músculo oblicuo externo del abdomen",
+        "Aponeurosis del músculo oblicuo interno del abdomen",
+        "Aponeurosis del músculo transverso del abdomen"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "El ligamento inguinal procede de la aponeurosis del oblicuo externo.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p7 ítem 3"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK470204/"
+    },
+    {
+      "id": "PDF1 p9 ítem 1",
+      "topic": "Pared abdominal y región inguinal",
+      "prompt": "La cinta fibrosa, extendida desde la espina iliaca anterior superior del ilion, hasta la espina púbica corresponde al:",
+      "options": [
+        "Ligamento de Colles",
+        "Ligamento de Poupart",
+        "Ligamento de Henle",
+        "Tendón conjunto"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "Poupart es el ligamento inguinal, de EIAS a tubérculo púbico.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p9 ítem 1"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK470204/"
+    },
+    {
+      "id": "PDF1 p9 ítem 2",
+      "topic": "Pared abdominal y región inguinal",
+      "prompt": "Durante una cirugía Ud. debe realizar una incisión en la hoja anterior de la vaina del músculo recto abdominal, la mencionada estructura deriva de la aponeurosis de cuál músculo:",
+      "options": [
+        "Oblicuo externo del abdomen",
+        "Oclícuo interno del abdomen",
+        "Oblicuo externo del abdomen y oblicuo interno del abdomen",
+        "Transverso"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "En la disposición clásica por encima de la línea arqueada: oblicuo externo y anterior del interno.",
+      "kind": "mc",
+      "note": "Falta especificar el nivel; debajo de la línea arqueada las tres aponeurosis pasan por delante.",
+      "groups": [],
+      "source": [
+        "PDF1 p9 ítem 2"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK470204/"
+    },
+    {
+      "id": "PDF1 p10 ítem 5",
+      "topic": "Pared abdominal y región inguinal",
+      "prompt": "Los cirujanos de urgencias deciden realizar una laparotomia exploratoria a una mujer de 32 años con dolor abdominal intenso. ¿Dónde es más probable que hagan la incisión para separar las vainas de los rectos derecho e izquierdo?",
+      "options": [
+        "Línea medioaxilar",
+        "Línea alba",
+        "Línea arqueada",
+        "Línea semilunar"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "La línea alba separa ambos rectos y permite el acceso mediano.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p10 ítem 5",
+        "PDF2 p5 caso 3"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK470204/",
+      "variants": [
+        {
+          "id": "PDF2 p5 caso 3",
+          "prompt": "Los cirujanos de urgencias deciden realizar una laparotomia exploratoria a una mujer de 32 años con dolor abdominal intenso. ¿Dónde es más probable que hagan la incisión para separar las vainas de los rectos derecho e izquierdo?",
+          "options": [
+            "Línea medioaxilar",
+            "Línea alba",
+            "Línea arqueada",
+            "Línea semilunar"
+          ],
+          "correct": [
+            1
+          ],
+          "kind": "mc"
+        }
+      ]
+    },
+    {
+      "id": "PDF2 III nº11",
+      "topic": "Pared abdominal y región inguinal",
+      "prompt": "La hoja anterior de la vaina del recto se conforma por:",
+      "options": [],
+      "correct": [],
+      "model": "Por encima de Douglas: aponeurosis del oblicuo externo y hoja anterior del oblicuo interno.",
+      "explain": "Por encima de Douglas: aponeurosis del oblicuo externo y hoja anterior del oblicuo interno.",
+      "kind": "open",
+      "note": "",
+      "groups": [
+        [
+          "oblicuo externo"
+        ],
+        [
+          "oblicuo interno"
+        ]
+      ],
+      "source": [
+        "PDF2 III nº11"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK470204/"
+    },
+    {
+      "id": "PDF2 p5 caso 2",
+      "topic": "Pared abdominal y región inguinal",
+      "prompt": "Durante una cirugía Ud. debe realizar una incisión en la hoja anterior de la vaina del músculo recto abdominal por encima de la arcada de Douglas, la mencionada estructura deriva de la aponeurosis de cuál músculo:",
+      "options": [
+        "Oblicuo externo del abdomen",
+        "Oblicuo interno del abdomen",
+        "Oblicuo externo del abdomen y oblicuo interno del abdomen",
+        "Transverso"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "Sobre Douglas, externo e interno forman la hoja anterior.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF2 p5 caso 2"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK470204/"
+    },
+    {
+      "id": "PDF2 p5 abierta 3",
+      "topic": "Pared abdominal y región inguinal",
+      "prompt": "Explica la constitución del conducto inguinal:",
+      "options": [],
+      "correct": [],
+      "model": "Pared anterior: aponeurosis del oblicuo externo. Posterior: fascia transversalis. Inferior: ligamento inguinal. Superior: fibras arqueadas del oblicuo interno y transverso. Contenido principal: cordón espermático en varón, ligamento redondo uterino en mujer; nervio ilioinguinal atraviesa parte del canal.",
+      "explain": "Pared anterior: aponeurosis del oblicuo externo. Posterior: fascia transversalis. Inferior: ligamento inguinal. Superior: fibras arqueadas del oblicuo interno y transverso. Contenido principal: cordón espermático en varón, ligamento redondo uterino en mujer; nervio ilioinguinal atraviesa parte del canal.",
+      "kind": "open",
+      "note": "",
+      "groups": [
+        [
+          "oblicuo externo"
+        ],
+        [
+          "fascia transversalis",
+          "fascia transversal"
+        ],
+        [
+          "ligamento inguinal"
+        ],
+        [
+          "oblicuo interno"
+        ],
+        [
+          "transverso"
+        ],
+        [
+          "cordon espermatico"
+        ],
+        [
+          "ligamento redondo"
+        ]
+      ],
+      "source": [
+        "PDF2 p5 abierta 3"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK470204/"
+    },
+    {
+      "id": "Texto nº2",
+      "topic": "Pared abdominal y región inguinal",
+      "prompt": "La cinta fibrosa, extendida desde la espina ilíaca anterior superior del ilion, hasta la espina púbica corresponde al:",
+      "options": [
+        "Ligamento de Colles",
+        "Ligamento de Poupart",
+        "Ligamento de Wirsung",
+        "Ligamento de Hesselbach"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "Poupart es el ligamento inguinal.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "Texto nº2"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK470204/"
+    },
+    {
+      "id": "Texto nº4",
+      "topic": "Pared abdominal y región inguinal",
+      "prompt": "El anillo inguinal profundo es una evaginación de:",
+      "options": [
+        "Aponeurosis oblicua externa del abdomen",
+        "Fascia del transversalis",
+        "Recto del abdomen",
+        "Oblicuo interno del abdomen"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "El anillo profundo es una abertura de la fascia transversalis, que continúa como fascia espermática interna.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "Texto nº4"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK470204/"
+    },
+    {
+      "id": "Texto nº11",
+      "topic": "Pared abdominal y región inguinal",
+      "prompt": "Sobre el músculo transverso del abdomen es correcto:",
+      "options": [
+        "De origen al músculo cremáster [?]",
+        "Su aponeurosis forma el tendón conjunto al unirse con la aponeurosis del músculo oblicuo interno del abdomen",
+        "De su aponeurosis se proyecta el ligamento inguinal hasta la espina del pubis donde termina su inserción [?]",
+        "Sus fibras se disponen en forma vertical"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "El tendón conjunto está formado por fibras aponeuróticas del oblicuo interno y transverso; el ligamento inguinal viene del externo.",
+      "kind": "mc",
+      "note": " [?] indica texto dudoso en la transcripción del usuario.",
+      "groups": [],
+      "source": [
+        "Texto nº11"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK470204/"
+    },
+    {
+      "id": "Texto nº13",
+      "topic": "Pared abdominal y región inguinal",
+      "prompt": "¿Qué estructura constituye la pared inferior del conducto inguinal?",
+      "options": [
+        "Hoz inguinal",
+        "Ligamento inguinal",
+        "Fascia transversalis",
+        "Aponeurosis del músculo oblicuo externo"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "El suelo del canal es el ligamento inguinal.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "Texto nº13"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK470204/"
+    },
+    {
+      "id": "PDF1 p2 ítem 3",
+      "topic": "Peritoneo y cavidad abdominal",
+      "prompt": "Son órganos subperitoneales:",
+      "options": [
+        "Útero",
+        "Riñón",
+        "Páncreas",
+        "Vejiga urinaria"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "model": "",
+      "explain": "Útero y vejiga son subperitoneales; riñón y gran parte del páncreas son retroperitoneales.",
+      "kind": "mc",
+      "note": "Dos respuestas válidas; selección múltiple.",
+      "groups": [],
+      "source": [
+        "PDF1 p2 ítem 3"
+      ],
+      "ref": "https://teachmeanatomy.info/abdomen/areas/peritoneal-cavity/"
+    },
+    {
+      "id": "PDF1 p3 ítem 1",
+      "topic": "Peritoneo y cavidad abdominal",
+      "prompt": "El elemento que se extiende de la curvatura menor del estómago hacia el hígado se denomina:",
+      "options": [
+        "Epiplón gastroesplénico",
+        "Epiplón mayor",
+        "Epiplón menor",
+        "Epiplón medio"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "El epiplón menor une el hígado con la curvatura menor y el duodeno proximal.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p3 ítem 1"
+      ],
+      "ref": "https://teachmeanatomy.info/abdomen/areas/peritoneal-cavity/"
+    },
+    {
+      "id": "PDF1 p4 ítem 2",
+      "topic": "Peritoneo y cavidad abdominal",
+      "prompt": "Son órganos retroperitoneales primarios, excepto:",
+      "options": [
+        "Colon ascendente",
+        "Riñón",
+        "Uréteres",
+        "Glándula suprarrenal"
+      ],
+      "correct": [
+        0
+      ],
+      "model": "",
+      "explain": "El colon ascendente es secundariamente retroperitoneal; riñón, uréter y suprarrenal son primarios.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p4 ítem 2",
+        "PDF1 p9 ítem 4"
+      ],
+      "ref": "https://teachmeanatomy.info/abdomen/areas/peritoneal-cavity/",
+      "variants": [
+        {
+          "id": "PDF1 p9 ítem 4",
+          "prompt": "Son órganos retroperitoneales primarios, excepto:",
+          "options": [
+            "Colon ascendente",
+            "Riñón",
+            "Uréteres",
+            "Glándula suprarenal"
+          ],
+          "correct": [
+            0
+          ],
+          "kind": "mc"
+        }
+      ]
+    },
+    {
+      "id": "PDF1 p4 ítem 6",
+      "topic": "Peritoneo y cavidad abdominal",
+      "prompt": "Una mujer de 22 años ingresa al hospital con dolor periumbilical intenso. La exploración física indica una firme posibilidad de apendicitis aguda. Poco antes de realizar la apendicectomia, el apéndice se rompe. ¿En qué área tiende a acumularse con mayor probabilidad la sangre y los líquidos infecciosos extravasados del área del apéndice si la paciente esta de pie?",
+      "options": [
+        "Espacio subfrénico",
+        "Receso hepatorrenal",
+        "Receso rectouterino",
+        "Espacio rectovesical"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "En bipedestación, el fondo de saco rectouterino (Douglas) es la región peritoneal más declive en la mujer.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p4 ítem 6",
+        "Foto Central nº4"
+      ],
+      "ref": "https://teachmeanatomy.info/abdomen/areas/peritoneal-cavity/",
+      "variants": [
+        {
+          "id": "Foto Central nº4",
+          "prompt": "Una mujer de 22 años ingresa al hospital con dolor periumbilical intenso. La exploración física indica una firme posibilidad de apendicitis aguda. Poco antes de realizar la apendicectomia, el apéndice se rompe. ¿En qué área tiende a acumularse con mayor probabilidad la sangre y los líquidos infecciosos extravasados del área del apéndice si la paciente esta de pie?",
+          "options": [
+            "Espacio subfrénico",
+            "Receso hepatorrenal",
+            "Receso rectouterino",
+            "Espacio rectovesical"
+          ],
+          "correct": [
+            2
+          ],
+          "kind": "mc"
+        }
+      ]
+    },
+    {
+      "id": "PDF1 p5 ítem 3",
+      "topic": "Peritoneo y cavidad abdominal",
+      "prompt": "Un hombre de 55 años ingreso al hospital con dolor abdominal intenso. La gastroscopía y la Tomografía revelaron una úlcera perforada en la pared posterior del estómago. Dónde probablemente se iniciará la peritonitis?",
+      "options": [
+        "Espacio subhepático derecho",
+        "Espacio hepatorrenal (de Morrison)",
+        "Bolsa omental",
+        "Fondo de saco vesicouterino"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "La bolsa omental se sitúa detrás del estómago, por delante del páncreas.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p5 ítem 3",
+        "Foto Central nº10"
+      ],
+      "ref": "https://teachmeanatomy.info/abdomen/areas/peritoneal-cavity/",
+      "variants": [
+        {
+          "id": "Foto Central nº10",
+          "prompt": "Un hombre de 55 años ingreso al hospital con dolor abdominal intenso. La gastroscopía y la Tomografía revelaron una úlcera perforada en la pared posterior del estómago. Dónde probablemente se iniciará la peritonitis?",
+          "options": [
+            "Espacio subhepático derecho",
+            "Espacio hepatorrenal (de Morrison)",
+            "Bolsa omental",
+            "Fondo de saco vesicouterino"
+          ],
+          "correct": [
+            2
+          ],
+          "kind": "mc"
+        }
+      ]
+    },
+    {
+      "id": "PDF1 p2 pareo 1",
+      "topic": "Peritoneo y cavidad abdominal",
+      "prompt": "Parea correctamente según las formaciones peritoneales: Elemento que une órgano a pared con arterias y venas entre sus hojas",
+      "options": [
+        "Fascia de coalescencia",
+        "Ligamentos",
+        "Epiplones",
+        "Mesos",
+        "Fondo de saco"
+      ],
+      "correct": [
+        3
+      ],
+      "model": "",
+      "explain": "Meso: suspende una víscera y conduce vasos.",
+      "kind": "match",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p2 pareo 1"
+      ],
+      "ref": "https://teachmeanatomy.info/abdomen/areas/peritoneal-cavity/"
+    },
+    {
+      "id": "PDF1 p2 pareo 2",
+      "topic": "Peritoneo y cavidad abdominal",
+      "prompt": "Parea correctamente según las formaciones peritoneales: Elemento que une órgano a órgano con arterias y venas entre sus hojas",
+      "options": [
+        "Fascia de coalescencia",
+        "Ligamentos",
+        "Epiplones",
+        "Mesos",
+        "Fondo de saco"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "Epiplón: pliegue peritoneal relacionado con el estómago.",
+      "kind": "match",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p2 pareo 2"
+      ],
+      "ref": "https://teachmeanatomy.info/abdomen/areas/peritoneal-cavity/"
+    },
+    {
+      "id": "PDF1 p2 pareo 3",
+      "topic": "Peritoneo y cavidad abdominal",
+      "prompt": "Parea correctamente según las formaciones peritoneales: Zona de mayor declive de la cavidad abdominal",
+      "options": [
+        "Fascia de coalescencia",
+        "Ligamentos",
+        "Epiplones",
+        "Mesos",
+        "Fondo de saco"
+      ],
+      "correct": [
+        4
+      ],
+      "model": "",
+      "explain": "Fondo de saco: receso declive.",
+      "kind": "match",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p2 pareo 3"
+      ],
+      "ref": "https://teachmeanatomy.info/abdomen/areas/peritoneal-cavity/"
+    },
+    {
+      "id": "PDF1 p2 pareo 4",
+      "topic": "Peritoneo y cavidad abdominal",
+      "prompt": "Parea correctamente según las formaciones peritoneales: Hoja conjuntiva que produce adosamiento de los órganos a la pared abdominal posterior",
+      "options": [
+        "Fascia de coalescencia",
+        "Ligamentos",
+        "Epiplones",
+        "Mesos",
+        "Fondo de saco"
+      ],
+      "correct": [
+        0
+      ],
+      "model": "",
+      "explain": "Fascia de coalescencia: resultado de la fusión peritoneal.",
+      "kind": "match",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p2 pareo 4"
+      ],
+      "ref": "https://teachmeanatomy.info/abdomen/areas/peritoneal-cavity/"
+    },
+    {
+      "id": "PDF1 p2 pareo 5",
+      "topic": "Peritoneo y cavidad abdominal",
+      "prompt": "Parea correctamente según las formaciones peritoneales: Elemento que une órgano a órgano o pared a órgano sin arterias y venas",
+      "options": [
+        "Fascia de coalescencia",
+        "Ligamentos",
+        "Epiplones",
+        "Mesos",
+        "Fondo de saco"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "Ligamento peritoneal, según la clasificación de la cátedra.",
+      "kind": "match",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p2 pareo 5"
+      ],
+      "ref": "https://teachmeanatomy.info/abdomen/areas/peritoneal-cavity/"
+    },
+    {
+      "id": "PDF2 I nº9",
+      "topic": "Peritoneo y cavidad abdominal",
+      "prompt": "¿Entre cuáles estructuras hallamos la bolsa omental?",
+      "options": [
+        "Intestino delgado y grueso",
+        "Estómago y páncreas",
+        "Estómago e hígado",
+        "Hígado y bazo",
+        "Bazo y estómago"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "La bolsa omental está posterior al estómago y anterior al páncreas.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF2 I nº9"
+      ],
+      "ref": "https://teachmeanatomy.info/abdomen/areas/peritoneal-cavity/"
+    },
+    {
+      "id": "PDF2 III nº5",
+      "topic": "Peritoneo y cavidad abdominal",
+      "prompt": "Órganos retroperitoneales:",
+      "options": [],
+      "correct": [],
+      "model": "Primarios: riñones, suprarrenales, uréteres y aorta. Secundarios: mayor parte del duodeno, páncreas salvo cola, colon ascendente y descendente.",
+      "explain": "Primarios: riñones, suprarrenales, uréteres y aorta. Secundarios: mayor parte del duodeno, páncreas salvo cola, colon ascendente y descendente.",
+      "kind": "open",
+      "note": "",
+      "groups": [
+        [
+          "rinon",
+          "rinones"
+        ],
+        [
+          "suprarrenal"
+        ],
+        [
+          "ureter"
+        ],
+        [
+          "duodeno"
+        ],
+        [
+          "pancreas"
+        ],
+        [
+          "ascendente"
+        ],
+        [
+          "descendente"
+        ]
+      ],
+      "source": [
+        "PDF2 III nº5"
+      ],
+      "ref": "https://teachmeanatomy.info/abdomen/areas/peritoneal-cavity/"
+    },
+    {
+      "id": "PDF2 III nº6",
+      "topic": "Peritoneo y cavidad abdominal",
+      "prompt": "El epiplón es una formación peritoneal que se extiende de pared a órgano:",
+      "options": [
+        "Falso",
+        "Verdadero"
+      ],
+      "correct": [
+        0
+      ],
+      "model": "",
+      "explain": "El epiplón se extiende desde el estómago o duodeno proximal a otras estructuras; los mesos unen víscera y pared.",
+      "kind": "vf",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF2 III nº6"
+      ],
+      "ref": "https://teachmeanatomy.info/abdomen/areas/peritoneal-cavity/",
+      "justify": true
+    },
+    {
+      "id": "PDF2 III nº12",
+      "topic": "Peritoneo y cavidad abdominal",
+      "prompt": "________ Es una formación peritoneal que se extiende de pared a órgano, no contiene paquete vascular:",
+      "options": [],
+      "correct": [],
+      "model": "Ligamento (clasificación de la cátedra).",
+      "explain": "Ligamento (clasificación de la cátedra).",
+      "kind": "open",
+      "note": "",
+      "groups": [
+        [
+          "ligamento"
+        ]
+      ],
+      "source": [
+        "PDF2 III nº12"
+      ],
+      "ref": "https://teachmeanatomy.info/abdomen/areas/peritoneal-cavity/"
+    },
+    {
+      "id": "Texto nº6",
+      "topic": "Peritoneo y cavidad abdominal",
+      "prompt": "Un hombre de 48 años ingresa en el hospital con distensión y dolor abdominal. ¿En cuál de las siguientes localizaciones se detectará sangre por ecografía si el paciente está en bipedestación (de pie)?",
+      "options": [
+        "Espacio subfrénico",
+        "Espacio hepatorrenal",
+        "Espacio rectouterino [?]",
+        "Espacio rectovesical"
+      ],
+      "correct": [
+        3
+      ],
+      "model": "",
+      "explain": "En el hombre, en bipedestación, el fondo de saco rectovesical es el receso pélvico más declive.",
+      "kind": "mc",
+      "note": " [?] indica texto dudoso en la transcripción del usuario.",
+      "groups": [],
+      "source": [
+        "Texto nº6"
+      ],
+      "ref": "https://teachmeanatomy.info/abdomen/areas/peritoneal-cavity/"
+    },
+    {
+      "id": "PDF1 p1 ítem 5",
+      "topic": "Estómago",
+      "prompt": "Los límites del espacio semilunar de Traube:",
+      "options": [
+        "Arriba y a la derecha por el borde anterior del hígado, arriba y a la izquierda por el borde condral izquierdo, abajo línea horizontal que pasa por la 9° costilla.",
+        "Abajo por el borde condral, arriba una línea cóncava hacia abajo que no sobrepasa el 5° cartílago costal y lateralmente por la línea axilar anterior.",
+        "Arriba líneas verticales hemiclaviculares, abajo líneas horizontales 10° costilla.",
+        "Arriba líneas verticales esternales, abajo líneas horizontales borde superior de las crestas ilíacas"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "Según la descripción de la cátedra: reborde costal inferior, límite superior curvo y línea axilar anterior lateral.",
+      "kind": "mc",
+      "note": "La descripción clínica de Traube suele usar la sexta costilla y la línea axilar anterior; se conserva la formulación de la cátedra.",
+      "groups": [],
+      "source": [
+        "PDF1 p1 ítem 5"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482334/"
+    },
+    {
+      "id": "PDF1 p3 ítem 3",
+      "topic": "Estómago",
+      "prompt": "Con respecto al estómago, es incorrecto:",
+      "options": [
+        "Ocupa la mayor parte del epigastrio y el hipocondrio izquierdo",
+        "Mide 25cm x 12cm x 8cm y una capacidad de 1500 cm³",
+        "El borde izquierdo del estómago se relaciona con el hígado",
+        "Su irrigación sanguínea arterial es asegurada por ramas del tronco celíaco"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "El borde izquierdo o curvatura mayor se relaciona con el bazo y el epiplón mayor, no principalmente con el hígado. Las dimensiones son aproximadas.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p3 ítem 3"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482334/"
+    },
+    {
+      "id": "PDF1 p5 ítem 1",
+      "topic": "Estómago",
+      "prompt": "Una insición quirúrgica en el fundus gástrico exige que se camplee cuál de las siguientes arterias:",
+      "options": [
+        "Arteria gástrica derecha",
+        "Arteria gástrica izquierda",
+        "Arteria gastromental derecha",
+        "Arterias gástricas cortas"
+      ],
+      "correct": [
+        3
+      ],
+      "model": "",
+      "explain": "Las arterias gástricas cortas, ramas de la esplénica, irrigan el fundus.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p5 ítem 1",
+        "Foto Central nº7"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482334/",
+      "variants": [
+        {
+          "id": "Foto Central nº7",
+          "prompt": "Una insición quirúrgica en el fundus gástrico exige que se camplee cuál de las siguientes arterias:",
+          "options": [
+            "Arteria gástrica derecha",
+            "Arteria gástrica izquierda",
+            "Arteria gastromental derecha",
+            "Arterias gástricas cortas"
+          ],
+          "correct": [
+            3
+          ],
+          "kind": "mc"
+        }
+      ]
+    },
+    {
+      "id": "PDF1 p6 ítem 2",
+      "topic": "Estómago",
+      "prompt": "La mucosa gástrica se caracteriza por presentar pliegues, a nivel del cardias se observa un pliegue de mucosa se opone al reflujo gastroesofágico formando la válvula de Gubarow:",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correct": [
+        0
+      ],
+      "model": "",
+      "explain": "En la nomenclatura clásica, el pliegue de Gubarow se describe en el cardias; el mecanismo antirreflujo es multifactorial.",
+      "kind": "vf",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p6 ítem 2",
+        "Foto Central nº14"
+      ],
+      "ref": "https://www.studocu.com/es-mx/document/benemerita-universidad-autonoma-de-puebla/anatomia/estomago-latarjet-5ta-edicion/15522076",
+      "variants": [
+        {
+          "id": "Foto Central nº14",
+          "prompt": "La mucosa gástrica se caracteriza por presentar pliegues, a nivel del cardias se observa un pliegue de mucosa se opone al reflujo gastroesofágico formando la válvula de Gubarow:",
+          "options": [
+            "Verdadero",
+            "Falso"
+          ],
+          "correct": [
+            0
+          ],
+          "kind": "vf"
+        }
+      ]
+    },
+    {
+      "id": "PDF1 p7 ítem 1",
+      "topic": "Estómago",
+      "prompt": "El estómago recibe arteria gástrica posterior que llega a la tuberosidad mayor del estómago (fundus gástrico) y es rama de la arteria gástrica izquierda",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "La arteria gástrica posterior suele nacer de la esplénica, no de la gástrica izquierda.",
+      "kind": "vf",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p7 ítem 1"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482334/",
+      "justify": true
+    },
+    {
+      "id": "PDF1 p9 ítem 3",
+      "topic": "Estómago",
+      "prompt": "Los límites del triángulo de Labbé:",
+      "options": [
+        "Arriba y a la derecha por el borde anterior del hígado, arriba y a la izquierda por el borde condral izquierdo, abajo línea horizontal ficticia que pasa por la 9° costilla.",
+        "Abajo por el borde condral, arriba una línea cóncava hacia abajo que no sobrepasa el 5° cartílago costal y lateralmente por la línea axilar anterior.",
+        "Arriba líneas verticales hemiclaviculares, abajo líneas horizontales 10° costilla.",
+        "Arriba líneas verticales esternales, abajo líneas horizontales borde superior de las crestas ilíacas"
+      ],
+      "correct": [
+        0
+      ],
+      "model": "",
+      "explain": "Labbé: borde hepático, reborde costal izquierdo y línea horizontal de la novena costilla, según la cátedra.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p9 ítem 3"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482334/"
+    },
+    {
+      "id": "PDF2 I nº1",
+      "topic": "Estómago",
+      "prompt": "Son cuadrantes abdominales donde podemos encontrar el estómago, excepto:",
+      "options": [
+        "Hipocondrio izquierdo",
+        "Umbilical",
+        "Hipocondrio derecho",
+        "Epigastrio"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "El estómago se proyecta principalmente en epigastrio e hipocondrio izquierdo; puede alcanzar la región umbilical.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF2 I nº1"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482334/"
+    },
+    {
+      "id": "PDF2 I nº2",
+      "topic": "Estómago",
+      "prompt": "Porción del estómago donde desemboca el esófago:",
+      "options": [
+        "Pilórica",
+        "Fundus gástrico",
+        "Cuerpo del estómago",
+        "Cardias"
+      ],
+      "correct": [
+        3
+      ],
+      "model": "",
+      "explain": "El cardias es la unión gastroesofágica.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF2 I nº2"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482334/"
+    },
+    {
+      "id": "PDF2 I nº3",
+      "topic": "Estómago",
+      "prompt": "Anatómicamente, ¿cómo se puede apreciar la unión del cuerpo del estómago con la porción pilórica?",
+      "options": [
+        "Incisura de His",
+        "Incisura del cardias",
+        "Incisura angular",
+        "Ninguna de las anteriores"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "La incisura angular en la curvatura menor marca el límite aproximado entre cuerpo y porción pilórica.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF2 I nº3"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482334/"
+    },
+    {
+      "id": "PDF2 I nº4",
+      "topic": "Estómago",
+      "prompt": "La transformación del bolo alimenticio a quimo se lleva a cabo en:",
+      "options": [
+        "Intestino delgado",
+        "Intestino grueso",
+        "Estómago",
+        "Boca"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "El estómago mezcla el bolo con secreciones gástricas.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF2 I nº4"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482334/"
+    },
+    {
+      "id": "PDF2 I nº6",
+      "topic": "Estómago",
+      "prompt": "¿Cuál de las siguientes no es una función del estómago?",
+      "options": [
+        "Almacenar alimentos",
+        "Producción de jugo gástrico",
+        "Transformar el alimento a quimo",
+        "Secreción de bilis"
+      ],
+      "correct": [
+        3
+      ],
+      "model": "",
+      "explain": "La bilis es producida por el hígado, no por el estómago.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF2 I nº6"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482334/"
+    },
+    {
+      "id": "PDF2 I nº7",
+      "topic": "Estómago",
+      "prompt": "¿Cuánta comida puede almacenar el estómago?",
+      "options": [
+        "2–3 mL",
+        "500 ml",
+        "3–4 L",
+        "1–2 L"
+      ],
+      "correct": [
+        3
+      ],
+      "model": "",
+      "explain": "La capacidad habitual del adulto es aproximadamente 1–2 litros; varía con distensión.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF2 I nº7"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482334/"
+    },
+    {
+      "id": "PDF2 I nº8",
+      "topic": "Estómago",
+      "prompt": "Superiormente, el fundus gástrico se relaciona con:",
+      "options": [
+        "Diafragma",
+        "Páncreas",
+        "Colon transverso",
+        "Lóbulo izquierdo del hígado"
+      ],
+      "correct": [
+        0
+      ],
+      "model": "",
+      "explain": "El fundus se sitúa bajo la cúpula diafragmática izquierda.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF2 I nº8"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482334/"
+    },
+    {
+      "id": "PDF2 II nº1",
+      "topic": "Estómago",
+      "prompt": "La vascularización del estómago:",
+      "options": [],
+      "correct": [],
+      "model": "Curvatura menor: gástricas derecha e izquierda. Mayor: gastroepiploicas derecha e izquierda. Fundus: gástricas cortas y posterior (variable).",
+      "explain": "Curvatura menor: gástricas derecha e izquierda. Mayor: gastroepiploicas derecha e izquierda. Fundus: gástricas cortas y posterior (variable).",
+      "kind": "open",
+      "note": "",
+      "groups": [
+        [
+          "gastrica derecha"
+        ],
+        [
+          "gastrica izquierda"
+        ],
+        [
+          "gastroepiploica",
+          "gastroomental"
+        ],
+        [
+          "cortas"
+        ]
+      ],
+      "source": [
+        "PDF2 II nº1"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482334/"
+    },
+    {
+      "id": "PDF2 p5 caso 1",
+      "topic": "Estómago",
+      "prompt": "En una cirugía Ud. Está evaluando al estómago, encontrando un sangrado en la curvatura menor del estómago. ¿Cuál de las siguientes arterias probablemente sea la causa del sangrado?",
+      "options": [
+        "Arteria gastroepiploica izquierda",
+        "Arteria gastroepiploica derecha",
+        "Arteria gástrica derecha",
+        "Arteria gástrica posterior"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "La gástrica derecha y la izquierda irrigan la curvatura menor; solo la derecha aparece como alternativa correcta.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF2 p5 caso 1"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482334/"
+    },
+    {
+      "id": "Foto Interamericana nº2",
+      "topic": "Estómago",
+      "prompt": "¿La curvatura menor del estómago recibe su irrigación anastomótica principal a través de la unión de?",
+      "options": [
+        "La arteria esplénica y la arteria gastroduodenal",
+        "La arteria gastroomental izquierda y derecha",
+        "La arteria gástrica izquierda y la arteria gástrica derecha",
+        "La arteria frénica inferior y la arteria hepática propia"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "En la curvatura menor se anastomosan las gástricas derecha e izquierda.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "Foto Interamericana nº2"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482334/"
+    },
+    {
+      "id": "Foto Interamericana nº3",
+      "topic": "Estómago",
+      "prompt": "Anatómicamente, el orificio de los cardias que comunica el esófago con el estómago se proyecta a nivel vertebral en un adulto en:",
+      "options": [
+        "T6 a T7",
+        "T10 a T11",
+        "T8 a T9",
+        "L1 a L2"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "El hiato esofágico está a T10 y el cardias aproximadamente a T11.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "Foto Interamericana nº3"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482334/"
+    },
+    {
+      "id": "Foto Interamericana nº4",
+      "topic": "Estómago",
+      "prompt": "La porción más alta del estómago es?",
+      "options": [
+        "Ángulo de Hiz",
+        "Cardias",
+        "Fórnix gástrico",
+        "Fundus gástrico"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "model": "",
+      "explain": "En la nomenclatura de Latarjet, el fórnix es el polo más alto del fundus; en nomenclatura general el fundus es la región superior.",
+      "kind": "mc",
+      "note": "Para la terminología de Latarjet, el polo más elevado del fundus es el fórnix gástrico (C). Fundus (D) es la región superior en sentido general; se admite por ambigüedad del enunciado.",
+      "groups": [],
+      "source": [
+        "Foto Interamericana nº4"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482334/",
+      "any": true
+    },
+    {
+      "id": "Foto Interamericana nº7",
+      "topic": "Estómago",
+      "prompt": "La porción más alta del fundus gástrico es?",
+      "options": [
+        "Fundus",
+        "Cardias",
+        "Fórnix",
+        "Válvula de Gubarof"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "Fórnix: polo superior del fundus en la terminología de la cátedra.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "Foto Interamericana nº7"
+      ],
+      "ref": "https://www.studocu.com/es-mx/document/benemerita-universidad-autonoma-de-puebla/anatomia/estomago-latarjet-5ta-edicion/15522076"
+    },
+    {
+      "id": "Foto Interamericana nº16",
+      "topic": "Estómago",
+      "prompt": "El hilio del estómago también es llamado de curvatura mayor.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "En la descripción de la cátedra, la curvatura menor corresponde al hilio vascular gástrico.",
+      "kind": "vf",
+      "note": "",
+      "groups": [],
+      "source": [
+        "Foto Interamericana nº16"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482334/",
+      "justify": true
+    },
+    {
+      "id": "Foto Interamericana nº17",
+      "topic": "Estómago",
+      "prompt": "La arteria gastroepiploica derecha nace de la arteria esplénica.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "La gastroepiploica derecha nace de la gastroduodenal; la izquierda de la esplénica.",
+      "kind": "vf",
+      "note": "",
+      "groups": [],
+      "source": [
+        "Foto Interamericana nº17"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482334/",
+      "justify": true
+    },
+    {
+      "id": "Texto nº12",
+      "topic": "Estómago",
+      "prompt": "Los límites del triángulo de Labbé:",
+      "options": [
+        "Abajo por el borde condral, arriba una línea cóncava hacia abajo que no sobrepasa el 9º cartílago costal y lateralmente por la línea axilar anterior",
+        "Arriba líneas verticales hemiclaviculares, abajo líneas horizontales 10º costilla",
+        "Arriba y a la derecha por el borde anterior del hígado, arriba y a la izquierda por el borde costal izquierdo, abajo línea horizontal ficticia que pasa por la 9ª costilla",
+        "Arriba líneas verticales esternales, abajo líneas horizontales borde superior de las crestas ilíacas"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "Según la cátedra: borde hepático, reborde costal izquierdo y línea horizontal de la novena costilla.",
+      "kind": "mc",
+      "note": "Alternativas parcialmente legibles según la transcripción suministrada.",
+      "groups": [],
+      "source": [
+        "Texto nº12"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482334/"
+    },
+    {
+      "id": "PDF1 p1 ítem 6",
+      "topic": "Duodeno y páncreas",
+      "prompt": "La arteria mesentérica superior, se separa de la cara anterior de la aorta abdominal, con la que forma un ángulo agudo (pinza aortomesentérica) por donde pasan los siguientes elementos:",
+      "options": [
+        "Vena renal izquierda y porción descendente del duodeno",
+        "Vena renal izquierda y porción ascendente del duodeno",
+        "Vena renal izquierda y porción horizontal del duodeno",
+        "Vena renal izquierda y porción superior del duodeno"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "La opción correcta es vena renal izquierda y tercera porción (horizontal) del duodeno. El proceso unciforme también guarda relación posterior con la mesentérica superior, aunque no aparece en las opciones.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p1 ítem 6"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/sites/books/NBK519560/"
+    },
+    {
+      "id": "PDF1 p2 ítem 2",
+      "topic": "Duodeno y páncreas",
+      "prompt": "El conducto pancreático que desemboca en la carúncula menor de la 2da porción del duodeno es:",
+      "options": [
+        "Conducto de Santorini",
+        "Conducto de Warthon",
+        "Conducto de Stenon",
+        "Conducto de Wirsung"
+      ],
+      "correct": [
+        0
+      ],
+      "model": "",
+      "explain": "Santorini es el conducto accesorio; desemboca en la papila menor de D2.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p2 ítem 2",
+        "PDF1 p10 ítem 2"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482390/",
+      "variants": [
+        {
+          "id": "PDF1 p10 ítem 2",
+          "prompt": "El conducto pancreático que desemboca en la carúncula menor de la 2da porción del duodeno es:",
+          "options": [
+            "El conducto de Santorini",
+            "El conducto de Warthon",
+            "El conducto de Stenon",
+            "El conducto de Wirsung"
+          ],
+          "correct": [
+            0
+          ],
+          "kind": "mc"
+        }
+      ]
+    },
+    {
+      "id": "PDF1 p7 ítem 2",
+      "topic": "Duodeno y páncreas",
+      "prompt": "... En la segunda porción del duodeno desembocan los conductos colédoco y pancreáticos:",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correct": [
+        0
+      ],
+      "model": "",
+      "explain": "En D2 desembocan el colédoco y los conductos pancreáticos, habitualmente en papilas mayor y menor.",
+      "kind": "vf",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p7 ítem 2"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482390/"
+    },
+    {
+      "id": "PDF1 p9 ítem 6",
+      "topic": "Duodeno y páncreas",
+      "prompt": "Sobre el duodeno marque lo correcto:",
+      "options": [
+        "Tiene 3 porciones",
+        "1ª porción: móvil. Se extiende desde el píloro hasta el cabeza del páncreas",
+        "2ª porción: fija. Se extiende desde el cuello de la vesícula biliar hasta vasos mesentéricos",
+        "3ª porción: fija. Se extiende desde la cabeza del páncreas hasta el paso de los vasos mesentéricos superiores."
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "La primera porción es la más móvil, especialmente sus 2–2,5 cm proximales.",
+      "kind": "mc",
+      "note": "B es la opción esperada por descarte, pero solo el segmento inicial de D1 es móvil. Su extremo distal es la flexura duodenal superior. Ninguna alternativa es completamente precisa.",
+      "groups": [],
+      "source": [
+        "PDF1 p9 ítem 6"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482390/"
+    },
+    {
+      "id": "PDF2 I nº10",
+      "topic": "Duodeno y páncreas",
+      "prompt": "La flexura duodenoyeyunal es suspendida por:",
+      "options": [
+        "Ligamento falciforme",
+        "Omento mayor",
+        "Músculo de Treitz (Músculo suspensorio del duodeno)",
+        "Omento menor"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "El músculo suspensorio de Treitz sostiene la flexura duodenoyeyunal.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF2 I nº10"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482390/"
+    },
+    {
+      "id": "PDF2 II nº2",
+      "topic": "Duodeno y páncreas",
+      "prompt": "La vascularización del duodeno:",
+      "options": [],
+      "correct": [],
+      "model": "Arcos pancreaticoduodenales anteriores y posteriores: superior desde gastroduodenal (tronco celíaco vía hepática común) e inferior desde mesentérica superior.",
+      "explain": "Arcos pancreaticoduodenales anteriores y posteriores: superior desde gastroduodenal (tronco celíaco vía hepática común) e inferior desde mesentérica superior.",
+      "kind": "open",
+      "note": "",
+      "groups": [
+        [
+          "pancreaticoduodenal",
+          "pancreatico duodenal"
+        ],
+        [
+          "gastroduodenal"
+        ],
+        [
+          "mesenterica superior"
+        ]
+      ],
+      "source": [
+        "PDF2 II nº2"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482390/"
+    },
+    {
+      "id": "PDF2 II nº3",
+      "topic": "Duodeno y páncreas",
+      "prompt": "La vascularización del páncreas (cabeza, cuerpo, cola):",
+      "options": [],
+      "correct": [],
+      "model": "Cabeza: arcos pancreaticoduodenales; cuerpo y cola: ramas de la esplénica, incluidas pancreática dorsal y magna.",
+      "explain": "Cabeza: arcos pancreaticoduodenales; cuerpo y cola: ramas de la esplénica, incluidas pancreática dorsal y magna.",
+      "kind": "open",
+      "note": "",
+      "groups": [
+        [
+          "pancreaticoduodenal",
+          "pancreatico duodenal"
+        ],
+        [
+          "esplenica"
+        ]
+      ],
+      "source": [
+        "PDF2 II nº3"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482390/"
+    },
+    {
+      "id": "PDF2 III nº3",
+      "topic": "Duodeno y páncreas",
+      "prompt": "Porciones del páncreas:",
+      "options": [],
+      "correct": [],
+      "model": "Cabeza, cuello, cuerpo y cola.",
+      "explain": "Cabeza, cuello, cuerpo y cola.",
+      "kind": "open",
+      "note": "",
+      "groups": [
+        [
+          "cabeza"
+        ],
+        [
+          "cuello"
+        ],
+        [
+          "cuerpo"
+        ],
+        [
+          "cola"
+        ]
+      ],
+      "source": [
+        "PDF2 III nº3"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482390/"
+    },
+    {
+      "id": "PDF2 p4 caso",
+      "topic": "Duodeno y páncreas",
+      "prompt": "Una mujer de 45 años ingresa en el hospital con síntomas de obstrucción intestinal superior. En la TAC (Tomografía Axial Computarizada) se encuentra que la tercera porción del duodeno está comprimida por un gran vaso. ¿Cuál de los siguientes vasos causará muy probablemente la obstrucción?",
+      "options": [
+        "Arteria mesentérica inferior",
+        "Arteria mesentérica superior (anterior a 3.ª porción duodenal)",
+        "Vena mesentérica inferior",
+        "Vena porta"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "La AMS pasa por delante de D3 y puede comprimirla contra la aorta.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF2 p4 caso"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482390/"
+    },
+    {
+      "id": "PDF2 p5 abierta 1",
+      "topic": "Duodeno y páncreas",
+      "prompt": "¿En qué estructura del duodeno desemboca el conducto pancreático accesorio?",
+      "options": [],
+      "correct": [],
+      "model": "Papila o carúncula duodenal menor de la segunda porción (Santorini).",
+      "explain": "Papila o carúncula duodenal menor de la segunda porción (Santorini).",
+      "kind": "open",
+      "note": "",
+      "groups": [
+        [
+          "papila",
+          "caruncula"
+        ],
+        [
+          "menor"
+        ]
+      ],
+      "source": [
+        "PDF2 p5 abierta 1"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482390/"
+    },
+    {
+      "id": "PDF2 p5 abierta 2",
+      "topic": "Duodeno y páncreas",
+      "prompt": "¿De dónde proviene la irrigación arterial del cuerpo y la cola del páncreas?",
+      "options": [],
+      "correct": [],
+      "model": "Arteria esplénica y sus ramas pancreáticas, como la dorsal y magna.",
+      "explain": "Arteria esplénica y sus ramas pancreáticas, como la dorsal y magna.",
+      "kind": "open",
+      "note": "",
+      "groups": [
+        [
+          "esplenica"
+        ]
+      ],
+      "source": [
+        "PDF2 p5 abierta 2"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482390/"
+    },
+    {
+      "id": "Foto Interamericana nº1",
+      "topic": "Duodeno y páncreas",
+      "prompt": "¿La cuarta porción (ascendente) del duodeno termina formando bruscamente la flexura:",
+      "options": [
+        "Duodenoyeyunal",
+        "Duodenocólica",
+        "Ileocecal",
+        "Hepática"
+      ],
+      "correct": [
+        0
+      ],
+      "model": "",
+      "explain": "D4 termina en la flexura duodenoyeyunal sostenida por Treitz.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "Foto Interamericana nº1"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482390/"
+    },
+    {
+      "id": "Foto Interamericana nº5",
+      "topic": "Duodeno y páncreas",
+      "prompt": "La primera porción del duodeno (bulbo duodenal) se diferencia del resto por qué?",
+      "options": [
+        "Es completamente retroperitoneal y fija",
+        "Posee un segmento inicial móvil revestido por peritoneo antes de volverse retroperitoneal",
+        "Carece de mucosa y submucosa",
+        "Recibe directamente los uréteres"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "Los primeros 2–2,5 cm de D1 son móviles e intraperitoneales.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "Foto Interamericana nº5"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482390/"
+    },
+    {
+      "id": "Foto Interamericana nº6",
+      "topic": "Duodeno y páncreas",
+      "prompt": "¿Qué estructuras vasculares cruzan por delante (anterior) de la tercera porción del duodeno?",
+      "options": [
+        "El tronco celíaco y la vena esplénica",
+        "La arteria renal derecha y vena cava inferior",
+        "Los vasos mesentéricos superiores arteria y vena",
+        "La arteria hepática propia"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "La AMS y la VMS cruzan por delante de D3; aorta y cava por detrás.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "Foto Interamericana nº6"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482390/"
+    },
+    {
+      "id": "Foto Interamericana nº8",
+      "topic": "Duodeno y páncreas",
+      "prompt": "¿Cuál es la relación anterior directa de la primera porción del duodeno en su segmento intraperitoneal?",
+      "options": [
+        "El uréter derecho",
+        "El lóbulo cuadrado del hígado y la vesícula biliar",
+        "El colon sigmoideo",
+        "El bazo"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "La porción superior se relaciona anteriormente con el hígado y la vesícula.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "Foto Interamericana nº8"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482390/"
+    },
+    {
+      "id": "Foto Interamericana nº11",
+      "topic": "Duodeno y páncreas",
+      "prompt": "El conducto pancreático principal (de Wirsung) desemboca en el duodeno uniéndose con el colédoco en:",
+      "options": [
+        "La ampolla de Vater",
+        "La papila duodenal menor",
+        "El píloro directamente",
+        "El conducto de Santorini"
+      ],
+      "correct": [
+        0
+      ],
+      "model": "",
+      "explain": "Wirsung y colédoco suelen formar la ampolla hepatopancreática de Vater.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "Foto Interamericana nº11"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482390/"
+    },
+    {
+      "id": "Foto Central nº17",
+      "topic": "Duodeno y páncreas",
+      "prompt": "En la pinza vascular aorticomesentérica encontramos la vena renal izquierda, proceso unciforme del páncreas y tercera porción del duodeno.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correct": [
+        0
+      ],
+      "model": "",
+      "explain": "Verdadero en la descripción topográfica amplia: por detrás de la arteria mesentérica superior se relacionan la vena renal izquierda, el proceso unciforme pancreático y la tercera porción del duodeno. La vena y D3 son los elementos clásicos destacados en los síndromes de compresión.",
+      "kind": "vf",
+      "note": "Corrección de la clave anterior. Los cuestionarios enumeran solo la vena renal izquierda y D3; eso no excluye la relación del unciforme. No se dispone de una clave oficial de esta prueba.",
+      "groups": [],
+      "source": [
+        "Foto Central nº17"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/sites/books/NBK519560/",
+      "justify": true
+    },
+    {
+      "id": "Texto nº5",
+      "topic": "Duodeno y páncreas",
+      "prompt": "Señale el concepto correcto:",
+      "options": [
+        "El duodeno es la porción más móvil del intestino delgado",
+        "El duodeno es un órgano totalmente retroperitoneal",
+        "Los 2,5 cm iniciales del duodeno es intraperitoneal",
+        "El duodeno mide 5 m de largo"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "Solo el segmento proximal de D1 es intraperitoneal y móvil; el duodeno mide unos 25 cm.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "Texto nº5"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482390/"
+    },
+    {
+      "id": "Texto nº10",
+      "topic": "Duodeno y páncreas",
+      "prompt": "Se realizó una laparoscopia exploratoria a un hombre de 34 años, después de una apendicectomía de urgencia satisfactoria. ¿Cuál de las siguientes relaciones anatómicas se ven claramente, sin disección, cuando el cirujano expone el comienzo del yeyuno? [?]",
+      "options": [
+        "La segunda porción del duodeno es cruzada anteriormente por la inserción del mesocolon transverso",
+        "La segunda porción del duodeno se relaciona anteriormente con el hilio renal derecho",
+        "La arteria y la vena mesentérica superior pasan posteriormente a la tercera porción del duodeno",
+        "La vena porta cruza anterior al cuello del páncreas"
+      ],
+      "correct": [
+        0
+      ],
+      "model": "",
+      "explain": "La raíz del mesocolon transverso cruza por delante de D2. El hilio renal es posterior, los vasos mesentéricos son anteriores a D3 y la porta se forma posterior al cuello pancreático.",
+      "kind": "mc",
+      "note": " [?] indica texto dudoso en la transcripción del usuario.",
+      "groups": [],
+      "source": [
+        "Texto nº10"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482390/"
+    },
+    {
+      "id": "PDF1 p3 ítem 4",
+      "topic": "Hígado y vías biliares",
+      "prompt": "¿Cómo se forma el conducto colédoco?",
+      "options": [
+        "Confluencia del conducto cístico y hepático común",
+        "Confluencia del conducto cístico y colédoco",
+        "Confluencia del conducto colédoco y hepático derecho",
+        "Confluencia del conducto hepático y cístico"
+      ],
+      "correct": [
+        0
+      ],
+      "model": "",
+      "explain": "El cístico se une al hepático común para formar el colédoco. La opción d es imprecisa al no especificar común.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p3 ítem 4"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK459288/"
+    },
+    {
+      "id": "PDF1 p4 ítem 1",
+      "topic": "Hígado y vías biliares",
+      "prompt": "El hígado se proyecta en cuales cuadrantes de la cavidad abdominal:",
+      "options": [
+        "Solamente en el Epigastrio.",
+        "Hipocondrio Derecho, Epigastrio e Hipocondrio Izquierdo",
+        "Flanco derecho, Hipogastrio y Mesogastrio.",
+        "Solamente en el Hipocondrio Derecho"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "El hígado ocupa hipocondrio derecho, epigastrio y parte del hipocondrio izquierdo.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p4 ítem 1"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK459288/"
+    },
+    {
+      "id": "PDF1 p5 ítem 2",
+      "topic": "Hígado y vías biliares",
+      "prompt": "La cara visceral del higado, el lóbulo derecho presenta impresiones excepto uno:",
+      "options": [
+        "Duodenal",
+        "Cólica",
+        "Renal",
+        "Gástrica"
+      ],
+      "correct": [
+        3
+      ],
+      "model": "",
+      "explain": "La impresión gástrica es propia del lóbulo izquierdo; el derecho tiene impresiones renal, cólica y duodenal.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p5 ítem 2",
+        "Foto Central nº8"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK459288/",
+      "variants": [
+        {
+          "id": "Foto Central nº8",
+          "prompt": "La cara visceral del higado, el lóbulo derecho presenta impresiones excepto uno:",
+          "options": [
+            "Duodenal",
+            "Cólica",
+            "Renal",
+            "Gástrica"
+          ],
+          "correct": [
+            3
+          ],
+          "kind": "mc"
+        }
+      ]
+    },
+    {
+      "id": "PDF1 p6 ítem 4",
+      "topic": "Hígado y vías biliares",
+      "prompt": "La irrigación funcional del hígado está dada por:",
+      "options": [
+        "La arteria cística",
+        "La arteria hepática común",
+        "La vena porta",
+        "La arteria hepática própria"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "La vena porta aporta sangre rica en nutrientes; la hepática propia aporta sangre arterial.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p6 ítem 4",
+        "PDF1 p7 ítem 6",
+        "PDF1 p9 ítem 7"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK459288/",
+      "variants": [
+        {
+          "id": "PDF1 p7 ítem 6",
+          "prompt": "La irrigación funcional del hígado está dada por:",
+          "options": [
+            "La arteria cística",
+            "La arteria hepática común",
+            "La vena porta",
+            "La arteria hepática própria"
+          ],
+          "correct": [
+            2
+          ],
+          "kind": "mc"
+        },
+        {
+          "id": "PDF1 p9 ítem 7",
+          "prompt": "La irrigación funcional del hígado está dada por:",
+          "options": [
+            "La arteria cística",
+            "La arteria hepática común",
+            "La vena porta",
+            "La arteria hepática própria"
+          ],
+          "correct": [
+            2
+          ],
+          "kind": "mc"
+        }
+      ]
+    },
+    {
+      "id": "PDF1 p6 ítem 5",
+      "topic": "Hígado y vías biliares",
+      "prompt": "La cápsula que envuelve al hígado se denomina:",
+      "options": [
+        "Glisson",
+        "Gerota",
+        "Gubarow",
+        "Gerlach"
+      ],
+      "correct": [
+        0
+      ],
+      "model": "",
+      "explain": "La cápsula fibrosa hepática es la de Glisson.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p6 ítem 5"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK459288/"
+    },
+    {
+      "id": "PDF1 p7 ítem 5",
+      "topic": "Hígado y vías biliares",
+      "prompt": "Sobre el hígado es correcto afirmar:",
+      "options": [
+        "Presenta 2 lóbulos",
+        "Presenta 1 lóbulo en la cara diafragmática",
+        "Presenta 4 lóbulos",
+        "Presenta 7 lóbulos en la cara visceral"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "model": "",
+      "explain": "En la descripción morfológica se distinguen cuatro lóbulos: derecho, izquierdo, cuadrado y caudado.",
+      "kind": "mc",
+      "note": "C es la respuesta morfológica completa (cuatro lóbulos); A también es válida si se refiere a los dos lóbulos principales. Se acepta cualquiera; no equivale a la segmentación funcional.",
+      "groups": [],
+      "source": [
+        "PDF1 p7 ítem 5"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK459288/",
+      "any": true
+    },
+    {
+      "id": "PDF2 III nº2",
+      "topic": "Hígado y vías biliares",
+      "prompt": "Ligamentos del hígado:",
+      "options": [],
+      "correct": [],
+      "model": "Coronario, falciforme, triangulares derecho e izquierdo y redondo.",
+      "explain": "Coronario, falciforme, triangulares derecho e izquierdo y redondo.",
+      "kind": "open",
+      "note": "",
+      "groups": [
+        [
+          "coronario"
+        ],
+        [
+          "falciforme"
+        ],
+        [
+          "triangular",
+          "triangulares"
+        ],
+        [
+          "redondo"
+        ]
+      ],
+      "source": [
+        "PDF2 III nº2"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK459288/"
+    },
+    {
+      "id": "PDF2 III nº4",
+      "topic": "Hígado y vías biliares",
+      "prompt": "Vascularización del hígado:",
+      "options": [],
+      "correct": [],
+      "model": "Arteria hepática propia (nutricional) y vena porta (funcional), formada por mesentérica superior y esplénica detrás del cuello del páncreas.",
+      "explain": "Arteria hepática propia (nutricional) y vena porta (funcional), formada por mesentérica superior y esplénica detrás del cuello del páncreas.",
+      "kind": "open",
+      "note": "",
+      "groups": [
+        [
+          "hepatica propia"
+        ],
+        [
+          "vena porta"
+        ]
+      ],
+      "source": [
+        "PDF2 III nº4"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK459288/"
+    },
+    {
+      "id": "PDF2 III nº7",
+      "topic": "Hígado y vías biliares",
+      "prompt": "Nombre de la cápsula propia del hígado:",
+      "options": [],
+      "correct": [],
+      "model": "Glisson.",
+      "explain": "Glisson.",
+      "kind": "open",
+      "note": "",
+      "groups": [
+        [
+          "glisson"
+        ]
+      ],
+      "source": [
+        "PDF2 III nº7"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK459288/"
+    },
+    {
+      "id": "PDF2 III nº8",
+      "topic": "Hígado y vías biliares",
+      "prompt": "El origen de la arteria cística es:",
+      "options": [],
+      "correct": [],
+      "model": "Habitualmente arteria hepática derecha, rama de la hepática propia.",
+      "explain": "Habitualmente arteria hepática derecha, rama de la hepática propia.",
+      "kind": "open",
+      "note": "",
+      "groups": [
+        [
+          "hepatica derecha"
+        ]
+      ],
+      "source": [
+        "PDF2 III nº8"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK459288/"
+    },
+    {
+      "id": "PDF2 III nº9",
+      "topic": "Hígado y vías biliares",
+      "prompt": "Son límites del triángulo de Calot:",
+      "options": [],
+      "correct": [],
+      "model": "Triángulo hepatocístico: conducto cístico, hepático común y cara inferior del hígado. El Calot original usa arteria cística como límite superior.",
+      "explain": "Triángulo hepatocístico: conducto cístico, hepático común y cara inferior del hígado. El Calot original usa arteria cística como límite superior.",
+      "kind": "open",
+      "note": "",
+      "groups": [
+        [
+          "cistico"
+        ],
+        [
+          "hepatico comun"
+        ],
+        [
+          "higado",
+          "arteria cistica"
+        ]
+      ],
+      "source": [
+        "PDF2 III nº9",
+        "Foto Central nº18"
+      ],
+      "ref": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3004105/",
+      "variants": [
+        {
+          "id": "Foto Central nº18",
+          "prompt": "Los límites del triángulo de Calot:",
+          "options": [],
+          "correct": [],
+          "kind": "open"
+        }
+      ]
+    },
+    {
+      "id": "PDF2 III nº14",
+      "topic": "Hígado y vías biliares",
+      "prompt": "Ligamento que conecta con la cara anterior del abdomen con el hígado:",
+      "options": [],
+      "correct": [],
+      "model": "Ligamento falciforme.",
+      "explain": "Ligamento falciforme.",
+      "kind": "open",
+      "note": "",
+      "groups": [
+        [
+          "falciforme"
+        ]
+      ],
+      "source": [
+        "PDF2 III nº14"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK459288/"
+    },
+    {
+      "id": "Foto Interamericana nº19",
+      "topic": "Hígado y vías biliares",
+      "prompt": "Parea correctamente: Válvula de la vesícula biliar",
+      "options": [
+        "Heister",
+        "Bauhin",
+        "Gerlach"
+      ],
+      "correct": [
+        0
+      ],
+      "model": "",
+      "explain": "Heister: pliegues espirales del conducto cístico.",
+      "kind": "match",
+      "note": "",
+      "groups": [],
+      "source": [
+        "Foto Interamericana nº19"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK459288/"
+    },
+    {
+      "id": "Foto Central nº1",
+      "topic": "Hígado y vías biliares",
+      "prompt": "La separación de los lóbulos derecho e izquierdo del hígado queda marcado por:",
+      "options": [
+        "Ligamento falciforme",
+        "Ligamento venoso",
+        "Ligamento redondo",
+        "Cisura principal limitante"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "model": "",
+      "explain": "El ligamento falciforme marca la división morfológica en la cara diafragmática; la cisura principal (línea de Cantlie) divide las mitades funcionales.",
+      "kind": "mc",
+      "note": "El enunciado no especifica si se refiere a la división morfológica o funcional. A es la más probable en anatomía externa.",
+      "groups": [],
+      "source": [
+        "Foto Central nº1"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK459288/",
+      "any": true
+    },
+    {
+      "id": "Foto Central nº2",
+      "topic": "Hígado y vías biliares",
+      "prompt": "El triángulo de Calot se encuentra atravesado por:",
+      "options": [
+        "Arteria cística",
+        "Arteria hepática derecha",
+        "Arteria hepática propia",
+        "Arteria gastroduodenal"
+      ],
+      "correct": [
+        0
+      ],
+      "model": "",
+      "explain": "La arteria cística suele recorrer el triángulo hepatocístico; también puede encontrarse la hepática derecha en relación con él.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "Foto Central nº2"
+      ],
+      "ref": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3004105/"
+    },
+    {
+      "id": "Texto nº1",
+      "topic": "Hígado y vías biliares",
+      "prompt": "La cara visceral del hígado, el lóbulo izquierdo presenta las siguientes impresiones:",
+      "options": [
+        "Duodenal",
+        "Gástrica",
+        "Renal",
+        "Cólica"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "El lóbulo izquierdo presenta la impresión gástrica.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "Texto nº1"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK459288/"
+    },
+    {
+      "id": "Texto nº15",
+      "topic": "Hígado y vías biliares",
+      "prompt": "Una mujer obesa de 45 años con fiebre alta acude a la consulta con náuseas y dolor agudo e intermitente en el cuadrante superior derecho del abdomen de 2 días de duración. Tiene una historia de ictericia de 24 horas de litiasis biliar. ¿Cuál de las siguientes estructuras está muy probablemente obstruida por un cálculo biliar?",
+      "options": [
+        "Conducto colédoco",
+        "Conducto cístico",
+        "Conducto pancreático",
+        "Conducto hepático común"
+      ],
+      "correct": [
+        0
+      ],
+      "model": "",
+      "explain": "Dolor, fiebre e ictericia sugieren obstrucción biliar común (coledocolitiasis con posible colangitis).",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "Texto nº15"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK459288/"
+    },
+    {
+      "id": "Texto nº18",
+      "topic": "Hígado y vías biliares",
+      "prompt": "El área desnuda del hígado se encuentra entre sus ligamentos falciforme:",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "El área desnuda está delimitada por las hojas del ligamento coronario, no por el falciforme.",
+      "kind": "vf",
+      "note": "",
+      "groups": [],
+      "source": [
+        "Texto nº18"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK459288/",
+      "justify": true
+    },
+    {
+      "id": "Texto nº19",
+      "topic": "Hígado y vías biliares",
+      "prompt": "La formación anatómica de Triángulo de Calot:",
+      "options": [],
+      "correct": [],
+      "model": "Conducto cístico, conducto hepático común y cara inferior del hígado (triángulo hepatocístico). En el original de Calot, el tercer límite es la arteria cística.",
+      "explain": "Conducto cístico, conducto hepático común y cara inferior del hígado (triángulo hepatocístico). En el original de Calot, el tercer límite es la arteria cística.",
+      "kind": "open",
+      "note": "",
+      "groups": [
+        [
+          "cistico"
+        ],
+        [
+          "hepatico comun"
+        ],
+        [
+          "higado",
+          "arteria cistica"
+        ]
+      ],
+      "source": [
+        "Texto nº19"
+      ],
+      "ref": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3004105/"
+    },
+    {
+      "id": "PDF1 p6 ítem 1",
+      "topic": "Bazo",
+      "prompt": "El bazo es un organo linfático secundario, señale su situacion:",
+      "options": [
+        "Situado a la derecha, detrás del estomago, en el receso subfrenico izquierdo, por debajo de la flexura colica derecha y de la extremidad superior del riñón derecho.",
+        "Situado a la izquierda, detrás del estomago, en el receso subfrenico izquierdo, por arriba de la flexura cólica izquierda y la extremidad superior del riñón izquierdo.",
+        "Situado a la izquierda, detrás del estomago, en el receso subfrenico izquierdo, por debajo de la flexura cólica izquierda y la extremidad superior del riñón izquierdo",
+        "Ninguna es correcta"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "El bazo está en el hipocondrio izquierdo, posterior al estómago y superior a la flexura cólica izquierda.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p6 ítem 1"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482235/"
+    },
+    {
+      "id": "PDF1 p9 ítem 5",
+      "topic": "Bazo",
+      "prompt": "En una cirugía Ud. Está evaluando al duodeno y páncreas, econtrando una arteria tortuosa de trayecto horizontal hacia la izquierda, grande que pasa sobre el borde superior del páncreas. La arteria en cuestión es:",
+      "options": [
+        "Arteria renal izquierda",
+        "Arteria mesenterica inferior",
+        "Arteria esplénica",
+        "Arteria gastroepiploica izquierda"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "La arteria esplénica discurre tortuosa por el borde superior del páncreas hacia el bazo.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p9 ítem 5",
+        "Foto Central nº6"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482235/",
+      "variants": [
+        {
+          "id": "Foto Central nº6",
+          "prompt": "En una cirugía Ud. Está evaluando al duodeno y páncreas, econtrando una arteria tortuosa de trayecto horizontal hacia la izquierda, grande que pasa sobre el borde superior del páncreas. La arteria en cuestión es:",
+          "options": [
+            "Arteria renal izquierda",
+            "Arteria mesenterica inferior",
+            "Arteria esplénica",
+            "Arteria gastroepiploica izquierda"
+          ],
+          "correct": [
+            2
+          ],
+          "kind": "mc"
+        }
+      ]
+    },
+    {
+      "id": "PDF2 III nº10",
+      "topic": "Bazo",
+      "prompt": "El hilio esplénico se localiza en:",
+      "options": [],
+      "correct": [],
+      "model": "Cara visceral del bazo.",
+      "explain": "Cara visceral del bazo.",
+      "kind": "open",
+      "note": "",
+      "groups": [
+        [
+          "visceral"
+        ]
+      ],
+      "source": [
+        "PDF2 III nº10"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482235/"
+    },
+    {
+      "id": "Foto Interamericana nº14",
+      "topic": "Bazo",
+      "prompt": "[Inicio recortado] arteria esplénica, rama del tronco celíaco, transcurre hacia el bazo por el [texto recortado] superior del páncreas. Al llegar al hilio, se sitúa dentro del ligamento:",
+      "options": [
+        "[Recortado] alciforme",
+        "[Recortado] ancreaticoesplénico",
+        "[Recortado] astrocolocólico",
+        "[Recortado] rénicocólico"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "Los vasos esplénicos llegan al hilio en el ligamento esplenorrenal, también descrito en su relación pancreatoesplénica.",
+      "kind": "mc",
+      "note": "Foto recortada: no se restituyen letras no visibles; clave probable por la porción legible. No puntúa automáticamente.",
+      "groups": [],
+      "source": [
+        "Foto Interamericana nº14"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482235/",
+      "manual": true
+    },
+    {
+      "id": "Foto Central nº9",
+      "topic": "Bazo",
+      "prompt": "La evaluación por medio de una ecografía puede confirmar la presencia de esplenomegalia (agrandamiento del bazo) en el paciente. ¿Cuáles son las medidas normales del bazo que se toman como margen de referencia en un adulto?",
+      "options": [
+        "20x12x7 cm con un peso aproximado de 2000g",
+        "5x3x10 cm con un peso aproximado de 100g",
+        "18x8x5 cm con un peso aproximado de 200g",
+        "12x7x4 cm con un peso aproximado de 200g"
+      ],
+      "correct": [
+        3
+      ],
+      "model": "",
+      "explain": "Un bazo adulto suele medir unos 12 × 7 × 4 cm y pesar aproximadamente 150–200 g; varía con talla y sexo.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "Foto Central nº9"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482235/"
+    },
+    {
+      "id": "PDF1 p2 ítem 7",
+      "topic": "Intestino delgado y grueso",
+      "prompt": "Las partes móviles del colon son, excepto:",
+      "options": [
+        "Transverso",
+        "Sigmoideo",
+        "Ciego",
+        "Ascendente"
+      ],
+      "correct": [
+        3
+      ],
+      "model": "",
+      "explain": "El colon ascendente es secundariamente retroperitoneal y generalmente fijo.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p2 ítem 7"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK459366/"
+    },
+    {
+      "id": "PDF1 p4 ítem 3",
+      "topic": "Intestino delgado y grueso",
+      "prompt": "Sobre el intestino delgado no es correcto afirmar:",
+      "options": [
+        "El yeyuno y el ileon no se diferencian notablemente entre si",
+        "El ileon está cerca de la flexura duodenoyeyunal y el yeyuno cerca de la unión ileocecal",
+        "Desenrollado, se presenta como un tubo de calibre regularmente decreciente, de 25 a 30 mm de diámetro en su origen y de 15 a 20 mm en su terminación.",
+        "Su longitud varía de 5,50 m a 9 m, con un promedio de 6,60 en el adulto."
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "model": "",
+      "explain": "El yeyuno es proximal, el íleon distal. Se diferencian en grosor, pliegues, vascularización y grasa mesentérica, aunque no hay un límite externo abrupto.",
+      "kind": "mc",
+      "note": "B es la opción inequívocamente falsa y la esperada. A también puede considerarse incorrecta si se interpreta que no hay diferencias anatómicas relevantes. Se acepta A o B por la ambigüedad.",
+      "groups": [],
+      "source": [
+        "PDF1 p4 ítem 3",
+        "PDF1 p10 ítem 3"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK459366/",
+      "variants": [
+        {
+          "id": "PDF1 p10 ítem 3",
+          "prompt": "Sobre el intestino delgado no es correcto afirmar:",
+          "options": [
+            "El yeyuno y el ileon no se diferencian notablemente entre si",
+            "El ileon está cerca de la flexura duodenoyeyunal y el yeyuno cerca de la unión ileocecal",
+            "Desenrollado, se presenta como un tubo de calibre regularmente decreciente, de 25 a 30 mm de diámetro en su origen y de 15 a 20 mm en su terminación.",
+            "Su longitud varía de 5,50 m a 9 m, con un promedio de 6,60 en el adulto."
+          ],
+          "correct": [
+            1
+          ],
+          "kind": "mc"
+        }
+      ],
+      "any": true
+    },
+    {
+      "id": "PDF1 p4 ítem 4",
+      "topic": "Intestino delgado y grueso",
+      "prompt": "Sobre el intestino grueso, es correcto afirmar:",
+      "options": [
+        "Orificio ileal bordeado por la papila ileal (válvula ileocecal o de Bauhin)",
+        "Orificio del apéndice presenta una válvula apendicular (válvula de Bauhin) pero no impide el reflujo",
+        "Orificio ileal bordeado por la papila ileal (válvula ileocecal o de Gerlach)",
+        "Orificio del apéndice presenta una válvula apendicular (válvula de Gubarow) pero si impide el reflujo"
+      ],
+      "correct": [
+        0
+      ],
+      "model": "",
+      "explain": "Bauhin es la válvula ileocecal; Gerlach es el pliegue apendicular.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p4 ítem 4",
+        "PDF1 p10 ítem 4"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK459366/",
+      "variants": [
+        {
+          "id": "PDF1 p10 ítem 4",
+          "prompt": "Sobre el intestino grueso, es correcto afirmar:",
+          "options": [
+            "Orificio ileal bordeado por la papila ileal (válvula ileocecal o de Bauhin)",
+            "Orificio del apéndice presenta una válvula apendicular (válvula de Bauhin) pero no impide el reflujo",
+            "Orificio ileal bordeado por la papila ileal (válvula ileocecal o de Gerlach)",
+            "Orificio del apéndice presenta una válvula apendicular (válvula de Gubarow) pero si impide el reflujo"
+          ],
+          "correct": [
+            0
+          ],
+          "kind": "mc"
+        }
+      ]
+    },
+    {
+      "id": "PDF1 p4 ítem 5",
+      "topic": "Intestino delgado y grueso",
+      "prompt": "Lo correcto sobre la raiz del mesenterio es:",
+      "options": [
+        "Se extiende desde la flexura duodenoyeyunal, 3 o 4 cm a la izquierda de la, hasta la unión ileocecal, en la fosa iliaca derecha.",
+        "Sigue una línea de direção geral oblíqua hacia abajo y a la derecha, de unos 15 cm de longitud",
+        "Se extiende desde el flanco izquierdo a nivel de la 2ª vértebra lumbar, hasta la articulación sacroiliaca derecha",
+        "Se extiende desde el flanco derecho a nivel de la 2ª vértebra lumbar, hasta la articulación sacroiliaca izquierda"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "model": "",
+      "explain": "La raíz se dirige oblicuamente hacia abajo y a la derecha desde L2 izquierda hasta la región ileocecal/sacroilíaca derecha, unos 15 cm.",
+      "kind": "mc",
+      "note": "El PDF marca c; b también es correcta. La a está incompleta. Se acepta b o c.",
+      "groups": [],
+      "source": [
+        "PDF1 p4 ítem 5"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK459366/",
+      "any": true
+    },
+    {
+      "id": "PDF1 p5 ítem 7",
+      "topic": "Intestino delgado y grueso",
+      "prompt": "La división anatómica del intestino grueso es:",
+      "options": [
+        "Hemicolon derecho y hemicolon izquierdo",
+        "Ciego, Colon y recto",
+        "Colon ascendente, colon transverso, colon descendente, colon ileopélvico y recto",
+        "Duodeno, yeyuno, íleon"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "La división general es ciego, colon y recto (más canal anal en otras clasificaciones).",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p5 ítem 7"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK459366/"
+    },
+    {
+      "id": "PDF1 p10 ítem 1",
+      "topic": "Intestino delgado y grueso",
+      "prompt": "Sobre el intestino grueso es correcto afirmar:",
+      "options": [
+        "Mide en su totalidad de 6 a 7 m en el adulto",
+        "Su diámetro disminuye en forma progresiva desde el colon sigmoideo hasta el ciego",
+        "A nivel del recto presenta un estrechamiento, la ampolla rectal, y luego vuelve a dilatarse a nivel del canal anal",
+        "Presenta las denominadas haustras del colon y las tres tenias"
+      ],
+      "correct": [
+        3
+      ],
+      "model": "",
+      "explain": "El colon presenta haustras, tres tenias y apéndices epiploicos.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p10 ítem 1"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK459366/"
+    },
+    {
+      "id": "PDF2 II nº4",
+      "topic": "Intestino delgado y grueso",
+      "prompt": "La formación del arco marginal del colon (arco de Riolano):",
+      "options": [],
+      "correct": [],
+      "model": "Arterias cólicas derecha, media (cuando existe) e izquierda, por sus anastomosis. En la conexión entre las mesentéricas superior e inferior se destaca la anastomosis de la cólica media con la izquierda.",
+      "explain": "La cátedra suele resumir la conexión como cólica media + izquierda. Latarjet emplea también el término arco marginal del colon (de Riolano) para el arco del transverso. En literatura vascular moderna se distingue la marginal periférica de Drummond de la conexión mesentérica central de Riolano.",
+      "kind": "open",
+      "note": "Se aceptan las dos formulaciones según el sentido del enunciado: la conexión media–izquierda o el arco marginal transverso completo. La cólica media es variable.",
+      "groups": [
+        [
+          "colica media"
+        ],
+        [
+          "colica izquierda"
+        ]
+      ],
+      "source": [
+        "PDF2 II nº4",
+        "Foto Central nº20",
+        "Texto nº20"
+      ],
+      "ref": "https://www.studocu.com/latam/document/universidad-de-la-republica/medicina/latarjet-ruiz-liard-anatomia-humana-5a-edicion-t2-561-700/168518953",
+      "variants": [
+        {
+          "id": "Foto Central nº20",
+          "prompt": "La formación de anatómica del arco marginal del colon o arco de Riolano:",
+          "options": [],
+          "correct": [],
+          "kind": "open"
+        },
+        {
+          "id": "Texto nº20",
+          "prompt": "Formación del arco marginal del colon (de Riolano):",
+          "options": [],
+          "correct": [],
+          "kind": "open"
+        }
+      ]
+    },
+    {
+      "id": "PDF2 III nº1",
+      "topic": "Intestino delgado y grueso",
+      "prompt": "Las porciones fijas (coalescencia) del colon:",
+      "options": [],
+      "correct": [],
+      "model": "Colon ascendente, descendente y flexuras cólicas derecha e izquierda (clasificación de la cátedra).",
+      "explain": "Colon ascendente, descendente y flexuras cólicas derecha e izquierda (clasificación de la cátedra).",
+      "kind": "open",
+      "note": "",
+      "groups": [
+        [
+          "ascendente"
+        ],
+        [
+          "descendente"
+        ],
+        [
+          "flexura",
+          "flexuras",
+          "angulos"
+        ]
+      ],
+      "source": [
+        "PDF2 III nº1"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK459366/"
+    },
+    {
+      "id": "PDF2 III nº13",
+      "topic": "Intestino delgado y grueso",
+      "prompt": "El arco de Riolano se constituye por:",
+      "options": [],
+      "correct": [],
+      "model": "Anastomosis entre la arteria cólica media (mesentérica superior) y la cólica izquierda (mesentérica inferior). En la descripción del arco marginal transverso se incluye también la cólica derecha.",
+      "explain": "La conexión entre territorios mesentéricos es el concepto esencial. Latarjet utiliza el epónimo Riolano también para el arco marginal del transverso.",
+      "kind": "open",
+      "note": "",
+      "groups": [
+        [
+          "colica media"
+        ],
+        [
+          "colica izquierda"
+        ]
+      ],
+      "source": [
+        "PDF2 III nº13"
+      ],
+      "ref": "https://www.studocu.com/latam/document/universidad-de-la-republica/medicina/latarjet-ruiz-liard-anatomia-humana-5a-edicion-t2-561-700/168518953"
+    },
+    {
+      "id": "Foto Interamericana nº9",
+      "topic": "Intestino delgado y grueso",
+      "prompt": "Dentro de las posiciones anatómicas del apéndice vermiforme, ¿cuál es estadísticamente la más frecuente?",
+      "options": [
+        "Retrocecal",
+        "Pelviana profunda",
+        "Preileal",
+        "Subhepática"
+      ],
+      "correct": [
+        0
+      ],
+      "model": "",
+      "explain": "La posición retrocecal es la más frecuente en la descripción clásica; las frecuencias varían por población.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "Foto Interamericana nº9"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK459366/"
+    },
+    {
+      "id": "Foto Interamericana nº10",
+      "topic": "Intestino delgado y grueso",
+      "prompt": "La irrigación arterial del colon descendente proviene principalmente de las ramas de la:",
+      "options": [
+        "Arteria mesentérica superior",
+        "Arteria mesentérica inferior",
+        "Tronco celíaco",
+        "Arteria ilíaca interna"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "La cólica izquierda, rama de la mesentérica inferior, irriga el descendente.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "Foto Interamericana nº10"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK459366/"
+    },
+    {
+      "id": "Foto Interamericana nº18",
+      "topic": "Intestino delgado y grueso",
+      "prompt": "Parea correctamente: Válvula ileocecal",
+      "options": [
+        "Heister",
+        "Bauhin",
+        "Gerlach"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "Bauhin es la válvula ileocecal.",
+      "kind": "match",
+      "note": "",
+      "groups": [],
+      "source": [
+        "Foto Interamericana nº18"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK459366/"
+    },
+    {
+      "id": "Foto Interamericana nº20",
+      "topic": "Intestino delgado y grueso",
+      "prompt": "Parea correctamente: Válvula del apéndice",
+      "options": [
+        "Heister",
+        "Bauhin",
+        "Gerlach"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "Gerlach: pliegue apendicular.",
+      "kind": "match",
+      "note": "",
+      "groups": [],
+      "source": [
+        "Foto Interamericana nº20"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK459366/"
+    },
+    {
+      "id": "Foto Central nº5",
+      "topic": "Intestino delgado y grueso",
+      "prompt": "Durante una exploración laparoscópica se descarta una inflamación del apéndice cecal. ¿Qué estructura utilizaría el cirujano para localizar el apéndice?",
+      "options": [
+        "Articulación sacroilíaca",
+        "Unión ileocecal",
+        "Uréter derecho",
+        "Tenias del colon"
+      ],
+      "correct": [
+        3
+      ],
+      "model": "",
+      "explain": "Las tres tenias convergen en la base del apéndice.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "Foto Central nº5"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK459366/"
+    },
+    {
+      "id": "Texto nº3",
+      "topic": "Intestino delgado y grueso",
+      "prompt": "El colon transverso se encuentra irrigado por un arco marginal del colon y arco de Riolano, el mismo está formado por:",
+      "options": [
+        "Arteria cólica derecha, arteria cólica superior y arteria cólica izquierda [?]",
+        "Arteria cólica media, arteria cólica inferior y arteria cólica izquierda",
+        "Arteria cólica derecha, arteria cólica media y arteria cólica izquierda",
+        "Arteria cólica media, arteria cólica lateral y arteria cólica izquierda"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "La opción c enumera las cólicas derecha, media e izquierda, que contribuyen al arco arterial del transverso. Latarjet denomina este arco marginal también de Riolano. En nomenclatura vascular moderna, la conexión de Riolano se distingue de la marginal de Drummond.",
+      "kind": "mc",
+      "note": "La opción a contiene un segmento de transcripción incierta; la c es la respuesta mejor sustentada por las opciones legibles.",
+      "groups": [],
+      "source": [
+        "Texto nº3"
+      ],
+      "ref": "https://www.studocu.com/latam/document/universidad-de-la-republica/medicina/latarjet-ruiz-liard-anatomia-humana-5a-edicion-t2-561-700/168518953"
+    },
+    {
+      "id": "Texto nº16",
+      "topic": "Intestino delgado y grueso",
+      "prompt": "El orificio ileal está bordeado por la papila ileal (válvula ileocecal o de Bauhin). Es una saliente de mucosa y las capas musculares que rodea al orificio ileal:",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correct": [
+        0
+      ],
+      "model": "",
+      "explain": "La papila ileal incluye pliegues de mucosa y músculo alrededor de la abertura ileal.",
+      "kind": "vf",
+      "note": "",
+      "groups": [],
+      "source": [
+        "Texto nº16"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK459366/"
+    },
+    {
+      "id": "PDF1 p3 ítem 2",
+      "topic": "Vascularización abdominal",
+      "prompt": "Las ramas del tronco celíaco son:",
+      "options": [
+        "Arteria hepática, arteria cística y arteria esplénica",
+        "Arteria gastroepiploica derecha e izquierda",
+        "Arteria esplénica, coronaria estomáquica y hepática común",
+        "Arteria mesentérica superior e inferior"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "Tronco celíaco: gástrica izquierda (coronaria estomáquica), hepática común y esplénica.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p3 ítem 2",
+        "PDF2 I nº12"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK560486/",
+      "variants": [
+        {
+          "id": "PDF2 I nº12",
+          "prompt": "Las ramas del tronco celíaco son:",
+          "options": [
+            "Arteria hepática, arteria cística y arteria esplénica",
+            "Arteria gastroepiploica derecha e izquierda",
+            "Arteria esplénica, gástrica izquierda (art. coronaria estomáquica) y hepática común",
+            "Arteria mesentérica superior e inferior"
+          ],
+          "correct": [
+            2
+          ],
+          "kind": "mc"
+        }
+      ]
+    },
+    {
+      "id": "PDF1 p1 pareo 1",
+      "topic": "Vascularización abdominal",
+      "prompt": "Parea correctamente según el origen de las arterias: Arteria esplénica",
+      "options": [
+        "Aorta abdominal",
+        "Arteria renal",
+        "Tronco celíaco",
+        "Arteria hepática propia"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "Rama directa del tronco celíaco.",
+      "kind": "match",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p1 pareo 1"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK560486/"
+    },
+    {
+      "id": "PDF1 p1 pareo 2",
+      "topic": "Vascularización abdominal",
+      "prompt": "Parea correctamente según el origen de las arterias: Arteria gástrica derecha",
+      "options": [
+        "Aorta abdominal",
+        "Arteria renal",
+        "Tronco celíaco",
+        "Arteria hepática propia"
+      ],
+      "correct": [
+        3
+      ],
+      "model": "",
+      "explain": "Suele originarse en la hepática propia; presenta variantes.",
+      "kind": "match",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p1 pareo 2"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK560486/"
+    },
+    {
+      "id": "PDF1 p1 pareo 3",
+      "topic": "Vascularización abdominal",
+      "prompt": "Parea correctamente según el origen de las arterias: Arteria gonadal derecha",
+      "options": [
+        "Aorta abdominal",
+        "Arteria renal",
+        "Tronco celíaco",
+        "Arteria hepática propia"
+      ],
+      "correct": [
+        0
+      ],
+      "model": "",
+      "explain": "Nace habitualmente de la aorta abdominal.",
+      "kind": "match",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p1 pareo 3"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK560486/"
+    },
+    {
+      "id": "PDF1 p1 pareo 4",
+      "topic": "Vascularización abdominal",
+      "prompt": "Parea correctamente según el origen de las arterias: Arteria cística",
+      "options": [
+        "Aorta abdominal",
+        "Arteria renal",
+        "Tronco celíaco",
+        "Arteria hepática propia"
+      ],
+      "correct": [
+        3
+      ],
+      "model": "",
+      "explain": "Habitualmente nace de la hepática derecha, rama de la hepática propia; d es indirecta.",
+      "kind": "match",
+      "note": "Origen indirecto en las alternativas.",
+      "groups": [],
+      "source": [
+        "PDF1 p1 pareo 4"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK560486/"
+    },
+    {
+      "id": "PDF1 p1 pareo 5",
+      "topic": "Vascularización abdominal",
+      "prompt": "Parea correctamente según el origen de las arterias: Arteria gástrica izquierda",
+      "options": [
+        "Aorta abdominal",
+        "Arteria renal",
+        "Tronco celíaco",
+        "Arteria hepática propia"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "Rama directa del tronco celíaco.",
+      "kind": "match",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p1 pareo 5"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK560486/"
+    },
+    {
+      "id": "PDF1 p1 pareo 6",
+      "topic": "Vascularización abdominal",
+      "prompt": "Parea correctamente según el origen de las arterias: Arteria mesentérica superior",
+      "options": [
+        "Aorta abdominal",
+        "Arteria renal",
+        "Tronco celíaco",
+        "Arteria hepática propia"
+      ],
+      "correct": [
+        0
+      ],
+      "model": "",
+      "explain": "Rama anterior de la aorta abdominal.",
+      "kind": "match",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p1 pareo 6"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK560486/"
+    },
+    {
+      "id": "Foto Interamericana nº15",
+      "topic": "Vascularización abdominal",
+      "prompt": "Son ramas del tronco celíaco:",
+      "options": [
+        "Arteria gástrica izquierda, arteria hepática propia, arteria renal",
+        "Arteria gástrica izquierda, arteria hepática propia, arteria esplénica",
+        "Arteria gástrica izquierda, arteria hepática común, arteria esplénica",
+        "Arteria gástrica derecha, arteria hepática común, arteria esplénica"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "Gástrica izquierda, hepática común y esplénica.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "Foto Interamericana nº15"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK560486/"
+    },
+    {
+      "id": "Foto Central nº19",
+      "topic": "Vascularización abdominal",
+      "prompt": "La formación anatómica de la vena cava inferior:",
+      "options": [],
+      "correct": [],
+      "model": "Unión de las venas ilíacas comunes derecha e izquierda, aproximadamente a nivel de L5.",
+      "explain": "Unión de las venas ilíacas comunes derecha e izquierda, aproximadamente a nivel de L5.",
+      "kind": "open",
+      "note": "",
+      "groups": [
+        [
+          "iliaca",
+          "iliacas"
+        ],
+        [
+          "comun",
+          "comunes"
+        ]
+      ],
+      "source": [
+        "Foto Central nº19"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK560486/"
+    },
+    {
+      "id": "PDF1 p1 ítem 1",
+      "topic": "Riñones y vías urinarias",
+      "prompt": "En el vértice de la vejiga urinaria encontramos el trígono vesical, el cual está constituido por dos orificios ureterales y un orificio uretral:",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "El trígono vesical está en el fondo de la vejiga, entre los dos orificios ureterales y el orificio uretral interno.",
+      "kind": "vf",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p1 ítem 1"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482385/",
+      "justify": true
+    },
+    {
+      "id": "PDF1 p1 ítem 2",
+      "topic": "Riñones y vías urinarias",
+      "prompt": "El uréter presenta dos estrechamientos, los cuales son el pieloureteral y los vasos iliacos:",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "Son tres estrechamientos clásicos: unión pieloureteral, cruce de vasos ilíacos y unión ureterovesical.",
+      "kind": "vf",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p1 ítem 2"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482385/",
+      "justify": true
+    },
+    {
+      "id": "PDF1 p1 ítem 3",
+      "topic": "Riñones y vías urinarias",
+      "prompt": "Las Columnas de Bertin son prolongaciones del tejido medular del Riñón que se localizan entre las pirámides de Malpighi:",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "Las columnas de Bertin son prolongaciones de la corteza entre las pirámides medulares.",
+      "kind": "vf",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p1 ítem 3",
+        "PDF1 p8 ítem 4"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482385/",
+      "variants": [
+        {
+          "id": "PDF1 p8 ítem 4",
+          "prompt": "Las Columnas de Bertin son prolongaciones del tejido medular del Riñón que se localizan entre las pirámides de Malpighi:",
+          "options": [
+            "Verdadero",
+            "Falso"
+          ],
+          "correct": [
+            1
+          ],
+          "kind": "vf"
+        }
+      ],
+      "justify": true
+    },
+    {
+      "id": "PDF1 p2 ítem 1",
+      "topic": "Riñones y vías urinarias",
+      "prompt": "Las pirámides renales están separadas por:",
+      "options": [
+        "Cáliz menor",
+        "Columna renal [de Bertin]",
+        "Seno renal",
+        "Ninguna de las anteriores"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "Las columnas corticales de Bertin separan las pirámides medulares.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p2 ítem 1"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482385/"
+    },
+    {
+      "id": "PDF1 p2 ítem 4",
+      "topic": "Riñones y vías urinarias",
+      "prompt": "La arteria renal izquierda es más larga que la derecha y en su trayecto pasa por detrás de la vena cava inferior:",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "La arteria renal derecha es más larga y pasa detrás de la vena cava inferior.",
+      "kind": "vf",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p2 ítem 4"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482385/",
+      "justify": true
+    },
+    {
+      "id": "PDF1 p2 ítem 5",
+      "topic": "Riñones y vías urinarias",
+      "prompt": "El Riñón derecho se encuentra más elevado que el izquierdo:",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "El riñón derecho suele situarse más bajo por el hígado.",
+      "kind": "vf",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p2 ítem 5"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482385/",
+      "justify": true
+    },
+    {
+      "id": "PDF1 p4 ítem 7",
+      "topic": "Riñones y vías urinarias",
+      "prompt": "La fascia renal es una hoja conjuntiva que se presenta dos hojas, una anterior llamada fascia de Zukerkandl y la hoja posterior de Gerota, más grueso y resistente:",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "Gerota es la hoja anterior y Zuckerkandl la posterior de la fascia renal.",
+      "kind": "vf",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p4 ítem 7",
+        "Foto Central nº16"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482385/",
+      "variants": [
+        {
+          "id": "Foto Central nº16",
+          "prompt": "La fascia renal es una hoja conjuntiva que se presenta dos hojas, una anterior llamada fascia de Zukerkandl y la hoja posterior de Gerota, más grueso y resistente:",
+          "options": [
+            "Verdadero",
+            "Falso"
+          ],
+          "correct": [
+            1
+          ],
+          "kind": "vf"
+        }
+      ],
+      "justify": true
+    },
+    {
+      "id": "PDF1 p5 ítem 5",
+      "topic": "Riñones y vías urinarias",
+      "prompt": "¿Qué estructura tiene contacto con la cara anterior del riñón derecho y está separada por una capa de peritoneo?",
+      "options": [
+        "Glándula suprarrenal derecha",
+        "Cuerpo del Páncreas",
+        "Porción descendente del duodeno",
+        "Intestino delgado"
+      ],
+      "correct": [
+        3
+      ],
+      "model": "",
+      "explain": "Las asas del intestino delgado son intraperitoneales; el duodeno descendente y la suprarrenal son retroperitoneales.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p5 ítem 5",
+        "Foto Central nº11"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482385/",
+      "variants": [
+        {
+          "id": "Foto Central nº11",
+          "prompt": "¿Qué estructura tiene contacto con la cara anterior del riñón derecho y está separada por una capa de peritoneo?",
+          "options": [
+            "Glándula suprarrenal derecha",
+            "Cuerpo del Páncreas",
+            "Porción descendente del duodeno",
+            "Intestino delgado"
+          ],
+          "correct": [
+            3
+          ],
+          "kind": "mc"
+        }
+      ]
+    },
+    {
+      "id": "PDF1 p6 ítem 3",
+      "topic": "Riñones y vías urinarias",
+      "prompt": "Durante la extracción del riñón de un paciente, Ud. Observaría cuál de las siguientes estructuras estando más anterior en el hilio renal?",
+      "options": [
+        "Arteria renal",
+        "Vena renal",
+        "Pelvis renal",
+        "Cálices mayores"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "Hilio de anterior a posterior: vena renal, arteria renal, pelvis renal (VAP).",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p6 ítem 3",
+        "PDF1 p8 ítem 5"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482385/",
+      "variants": [
+        {
+          "id": "PDF1 p8 ítem 5",
+          "prompt": "Durante la extracción del riñón de un paciente, Ud. Observaría cuál de las siguientes estructuras estando más anterior en el hilio renal?",
+          "options": [
+            "Artreia renal",
+            "Vena renal",
+            "Pelvis renal",
+            "Cálices mayores"
+          ],
+          "correct": [
+            1
+          ],
+          "kind": "mc"
+        }
+      ]
+    },
+    {
+      "id": "PDF1 p6 ítem 6",
+      "topic": "Riñones y vías urinarias",
+      "prompt": "Sobre la uretra femenina, es correcto afirmar:",
+      "options": [
+        "Presenta las porciones prostática, balánica, esponjosa",
+        "El esfínter interno de la uretra se ubica a nivel de la porción perineal",
+        "Presenta en su trayecto dos porciones (pelviana y perineal)",
+        "Mide aproximadamente 16 cm"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "La uretra femenina mide aproximadamente 4 cm y puede dividirse en porciones pelviana y perineal.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p6 ítem 6"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482385/"
+    },
+    {
+      "id": "PDF1 p6 ítem 7",
+      "topic": "Riñones y vías urinarias",
+      "prompt": "Los estrechamientos que presentan los ureteres son:",
+      "options": [
+        "Unión pieloureteral, iliacos, uretral",
+        "Unión pieloureteral, pélvico, vesical",
+        "Unión pieloureteral, iliacos, vesical",
+        "Unión pieloureteral, lumbar, intramural"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "Estrechamientos clásicos: pieloureteral, ilíaco y vesical.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p6 ítem 7"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482385/"
+    },
+    {
+      "id": "PDF1 p7 ítem 4",
+      "topic": "Riñones y vías urinarias",
+      "prompt": "Una mujer de 39 años se queja de hematuria (sangre en orina) y de hipersensibilidad significativa en la región lumbar del cuerpo. La paciente presenta antecedente de cálculos renales. Una TAC (Tomografía axial Computarizada) muestra la porción abdominal del uréter situado delante de un músculo. ¿Cuál es el músculo?",
+      "options": [
+        "Músculo Psoas",
+        "Músculo serrato anterior",
+        "Músculo obturador",
+        "Músculo recto"
+      ],
+      "correct": [
+        0
+      ],
+      "model": "",
+      "explain": "El uréter abdominal desciende sobre la cara anterior del psoas mayor.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p7 ítem 4",
+        "Texto nº14"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482385/",
+      "variants": [
+        {
+          "id": "Texto nº14",
+          "prompt": "Una mujer de 39 años se queja de hematuria (sangre en orina) y de hipersensibilidad significativa en la región lumbar del cuerpo. La paciente presenta antecedentes de cálculos renales. Una TAC (Tomografía axial Computarizada) muestra la porción abdominal del uréter situado delante de un músculo. ¿Cuál es el músculo?",
+          "options": [
+            "Psoas",
+            "Músculo serrato anterior",
+            "Músculo obturador",
+            "Músculo recto"
+          ],
+          "correct": [
+            0
+          ],
+          "kind": "mc"
+        }
+      ]
+    },
+    {
+      "id": "PDF1 p7 ítem 7",
+      "topic": "Riñones y vías urinarias",
+      "prompt": "La fascia que envuelve al riñón hacia atrás se denomina:",
+      "options": [
+        "Zukerkand",
+        "Gerota",
+        "Transversalis",
+        "Gerlach"
+      ],
+      "correct": [
+        0
+      ],
+      "model": "",
+      "explain": "Zuckerkandl es la fascia renal posterior; Gerota es la anterior.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p7 ítem 7"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482385/"
+    },
+    {
+      "id": "PDF1 p7 ítem 8",
+      "topic": "Riñones y vías urinarias",
+      "prompt": "La relación posterior del riñón de afuera para adentro es:",
+      "options": [
+        "Músculo Psoas mayor, músculo quadrado del lumbar, músculo trasnsverso",
+        "Músculo quadrado del lumbar, músculo psoas mayor, músculo trasnsverso",
+        "Músculo transverso, quadrado del lumbar, psoas mayor",
+        "Músculo transverso, psoas mayor, quadrado del lumbar"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "De lateral a medial: transverso, cuadrado lumbar y psoas mayor.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p7 ítem 8"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482385/"
+    },
+    {
+      "id": "PDF1 p8 ítem 1",
+      "topic": "Riñones y vías urinarias",
+      "prompt": "El meato urinario se abre en el vestíbulo de la vulva:",
+      "options": [
+        "Por detrás del clítoris",
+        "Por delante del clítoris",
+        "Por detrás del tubérculo Vaginal",
+        "Entre los labios mayores y menores"
+      ],
+      "correct": [
+        0
+      ],
+      "model": "",
+      "explain": "El meato uretral femenino está posterior al clítoris y anterior al orificio vaginal.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p8 ítem 1"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482385/"
+    },
+    {
+      "id": "PDF1 p8 ítem 2",
+      "topic": "Riñones y vías urinarias",
+      "prompt": "Sobre la uretra masculina, es correcto afirmar:",
+      "options": [
+        "Presenta las porciones prostática, balánica, esponjosa",
+        "El esfínter interno de la uretra se ubica a nivel de la porción prostática",
+        "Presenta en su trayecto estrechamientos a nivel de la porción intramural y orificio urinario externo",
+        "Mide aproximadamente 4 cm"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "La porción intramural y el meato son estrechamientos; también se reconoce la porción membranosa.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p8 ítem 2"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482385/"
+    },
+    {
+      "id": "PDF1 p8 ítem 3",
+      "topic": "Riñones y vías urinarias",
+      "prompt": "Las dilataciones que presenta la uretra masculina son:",
+      "options": [
+        "Prostática, membranosa, esponjosa",
+        "Prostática, bulbar, balánica",
+        "Prostática, bulbar, esponjosa",
+        "Prostática, membranosa, fosa navicular"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "Dilataciones: prostática, bulbar y balánica (fosa navicular).",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p8 ítem 3"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482385/"
+    },
+    {
+      "id": "PDF2 I nº5",
+      "topic": "Riñones y vías urinarias",
+      "prompt": "¿Cuál de los siguientes órganos se relacionan con el riñón izquierdo?",
+      "options": [
+        "Hígado",
+        "Duodeno",
+        "Estómago",
+        "Ninguna de las anteriores"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "El estómago se relaciona con la cara anterior del riñón izquierdo.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF2 I nº5"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482385/"
+    },
+    {
+      "id": "PDF2 I nº11",
+      "topic": "Riñones y vías urinarias",
+      "prompt": "El arco arterial perirrenal o capsular está formado, excepto uno:",
+      "options": [
+        "Aorta abdominal",
+        "Gonadales",
+        "Lumbares",
+        "Renales",
+        "Frénicas superiores (Frénicas inferiores)"
+      ],
+      "correct": [
+        4
+      ],
+      "model": "",
+      "explain": "Las frénicas inferiores, no las superiores, pueden contribuir a la irrigación capsular.",
+      "kind": "mc",
+      "note": "La alternativa e incluye una corrección entre paréntesis del original.",
+      "groups": [],
+      "source": [
+        "PDF2 I nº11"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482385/"
+    },
+    {
+      "id": "Foto Interamericana nº12",
+      "topic": "Riñones y vías urinarias",
+      "prompt": "Las pirámides renales (de Malpighi) se localizan en qué porción del parénquima renal:",
+      "options": [
+        "La corteza renal",
+        "La médula renal",
+        "Las columnas renales",
+        "El seno renal"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "Las pirámides son estructuras medulares; las columnas son corticales.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "Foto Interamericana nº12"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482385/"
+    },
+    {
+      "id": "Foto Interamericana nº13",
+      "topic": "Riñones y vías urinarias",
+      "prompt": "Las columnas renales de Bertin corresponden estructuralmente a:",
+      "options": [
+        "Prolongaciones de la sustancia medular hacia el seno renal",
+        "Prolongaciones de la corteza renal hacia el hilio",
+        "Tejido adiposo que rodea los cálices",
+        "Conductos colectores de orina terminales"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "Son extensiones de tejido cortical entre las pirámides.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "Foto Interamericana nº13"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482385/"
+    },
+    {
+      "id": "Foto Central nº12",
+      "topic": "Riñones y vías urinarias",
+      "prompt": "Es una rama extrarrenal de la arteria renal:",
+      "options": [
+        "Arteria suprarrenal inferior",
+        "Arteria segmentaria anteroinferior",
+        "Rama posterior de la arteria renal",
+        "Arteriola aferente del glomérulo renal"
+      ],
+      "correct": [
+        0
+      ],
+      "model": "",
+      "explain": "La suprarrenal inferior suele nacer de la renal y sale hacia la glándula suprarrenal.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "Foto Central nº12"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482385/"
+    },
+    {
+      "id": "Foto Central nº13",
+      "topic": "Riñones y vías urinarias",
+      "prompt": "El primer estrechamiento del uréter se encuentra en:",
+      "options": [
+        "Pared de la vejiga",
+        "Cruce de los vasos ilíacos",
+        "Unión pieloureteral",
+        "Unión pielocalicial"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "El primer estrechamiento clásico está en la unión de la pelvis renal y el uréter.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "Foto Central nº13"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482385/"
+    },
+    {
+      "id": "Foto Central nº15",
+      "topic": "Riñones y vías urinarias",
+      "prompt": "El triángulo de Lieutaud se encuentra en el fondo de la vejiga urinaria y está constituido por los orificios ureterales y el orificio pieloureteral.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "El vértice inferior del trígono es el orificio uretral interno, no el pieloureteral.",
+      "kind": "vf",
+      "note": "",
+      "groups": [],
+      "source": [
+        "Foto Central nº15"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK482385/",
+      "justify": true
+    },
+    {
+      "id": "PDF1 p11 ítem 2",
+      "topic": "Neuroanatomía",
+      "prompt": "La hendidura o surco calcarino del cerebro se encuentra:",
+      "options": [
+        "En la región frontal",
+        "En la región temporal",
+        "En la región parietal",
+        "La región occipital"
+      ],
+      "correct": [
+        3
+      ],
+      "model": "",
+      "explain": "El surco calcarino está en la cara medial del lóbulo occipital.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p11 ítem 2"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK575742/"
+    },
+    {
+      "id": "PDF1 p11 ítem 4",
+      "topic": "Neuroanatomía",
+      "prompt": "En la cara medial del cerebro se observa una estructura de sustancia blanca que comunica ambos hemisferios denominado lóbulo límbico",
+      "options": [
+        "verdadero",
+        "Falso porque se denomina giro pre frontal",
+        "Falso porque se denomina giro del cíngulo",
+        "Falso porque se denomina cuerpo calloso"
+      ],
+      "correct": [
+        3
+      ],
+      "model": "",
+      "explain": "El cuerpo calloso es la gran comisura de sustancia blanca que conecta ambos hemisferios.",
+      "kind": "vf",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p11 ítem 4"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK575742/"
+    },
+    {
+      "id": "PDF1 p11 ítem 7",
+      "topic": "Neuroanatomía",
+      "prompt": "Las fibras de asociativas unen un lóbulo o giros cerebrales a otros",
+      "options": [
+        "Verdadero",
+        "Falso porque unen un hemisferio a otro",
+        "Falso porque unen la corteza cerebral a la medula",
+        "Falso porque unen la corteza cerebral al mesencéfalo"
+      ],
+      "correct": [
+        0
+      ],
+      "model": "",
+      "explain": "Las fibras de asociación conectan áreas corticales del mismo hemisferio; las comisurales conectan hemisferios.",
+      "kind": "vf",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p11 ítem 7"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK575742/"
+    },
+    {
+      "id": "PDF1 p12 ítem 1",
+      "topic": "Neuroanatomía",
+      "prompt": "El claustro forma parte del núcleo Lenticular",
+      "options": [
+        "verdadero",
+        "Falso porque forma parte del núcleo caudado",
+        "Falso porque forma parte del globus pálido medial",
+        "Falso porque forma parte de los núcleos basales"
+      ],
+      "correct": [
+        3
+      ],
+      "model": "",
+      "explain": "El claustro es una lámina de sustancia gris entre cápsulas externa y extrema, distinta del núcleo lenticular.",
+      "kind": "vf",
+      "note": "La opción c es la más próxima a la clave de la hoja, pero su justificación depende de la clasificación: el claustro no integra el núcleo lenticular ni los ganglios basales funcionales clásicos. No memorices la justificación como una verdad universal.",
+      "groups": [],
+      "source": [
+        "PDF1 p12 ítem 1"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/mesh/2030855"
+    },
+    {
+      "id": "PDF1 p12 nº19",
+      "topic": "Neuroanatomía",
+      "prompt": "Las fibras comisurales comunican __________ del cerebro.",
+      "options": [],
+      "correct": [],
+      "model": "Ambos hemisferios cerebrales.",
+      "explain": "Ambos hemisferios cerebrales.",
+      "kind": "open",
+      "note": "",
+      "groups": [
+        [
+          "hemisferios",
+          "hemisferio"
+        ]
+      ],
+      "source": [
+        "PDF1 p12 nº19"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK575742/"
+    },
+    {
+      "id": "PDF1 p11 ítem 3",
+      "topic": "Meninges y ventrículos",
+      "prompt": "El asta posterior del ventriculo lateral corresponde a:",
+      "options": [
+        "El lóbulo temporal",
+        "El lóbulo occipital",
+        "El lóbulo parietal",
+        "El lóbulo frontal"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "El asta posterior del ventrículo lateral se extiende al lóbulo occipital.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p11 ítem 3"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK532932/"
+    },
+    {
+      "id": "PDF1 p12 nº20",
+      "topic": "Meninges y ventrículos",
+      "prompt": "La capa más interna de las meninges está en contacto con el SNC y se denomina __________.",
+      "options": [],
+      "correct": [],
+      "model": "Piamadre.",
+      "explain": "Piamadre.",
+      "kind": "open",
+      "note": "",
+      "groups": [
+        [
+          "piamadre",
+          "pia madre"
+        ]
+      ],
+      "source": [
+        "PDF1 p12 nº20"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK532932/"
+    },
+    {
+      "id": "Texto nº8",
+      "topic": "Meninges y ventrículos",
+      "prompt": "Los cuerpos de Pacchioni corresponden a:",
+      "options": [
+        "Vellosidades aracnoideas",
+        "Seno sagital superior",
+        "Espacios subaracnoideos",
+        "Cisternas subaracnoideas"
+      ],
+      "correct": [
+        0
+      ],
+      "model": "",
+      "explain": "Las granulaciones aracnoideas (de Pacchioni) son agrupaciones de vellosidades aracnoideas que participan en el drenaje del LCR.",
+      "kind": "mc",
+      "note": "",
+      "groups": [],
+      "source": [
+        "Texto nº8"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK532932/"
+    },
+    {
+      "id": "Texto nº9",
+      "topic": "Meninges y ventrículos",
+      "prompt": "¿Cuál es el mayor pliegue de la duramadre?",
+      "options": [
+        "Diafragma de la silla",
+        "Hipocampo [?]",
+        "Hoz del cerebro",
+        "Hoz del cerebelo"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "La hoz cerebral es el mayor tabique dural; separa los hemisferios.",
+      "kind": "mc",
+      "note": " [?] indica texto dudoso en la transcripción del usuario.",
+      "groups": [],
+      "source": [
+        "Texto nº9"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK532932/"
+    },
+    {
+      "id": "PDF1 p11 ítem 8",
+      "topic": "Vascularización cerebral",
+      "prompt": "La arteria cerebral anterior es rama de la carótida interna porción petrosa",
+      "options": [
+        "Verdadero",
+        "Falso porque es rama de la cerebral media",
+        "Falso porque es rama de la carótida interna porción cavernosa",
+        "Falso porque es rama de la carótida interna en su porción cerebral"
+      ],
+      "correct": [
+        3
+      ],
+      "model": "",
+      "explain": "La cerebral anterior es una rama terminal de la carótida interna intracraneal (porción cerebral).",
+      "kind": "vf",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p11 ítem 8"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK534861/"
+    },
+    {
+      "id": "Texto nº7",
+      "topic": "Vascularización cerebral",
+      "prompt": "Señale el concepto INCORRECTO:",
+      "options": [
+        "Arteria vertebral — Arteria subclavia",
+        "Basilar — Unión de las carótidas [?]",
+        "Cerebral anterior — Arteria carótida interna",
+        "Cerebral posterior — Rama terminal arteria basilar"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "La basilar resulta de la unión de las dos vertebrales, no de las carótidas.",
+      "kind": "mc",
+      "note": " [?] indica texto dudoso en la transcripción del usuario.",
+      "groups": [],
+      "source": [
+        "Texto nº7"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK534861/"
+    },
+    {
+      "id": "Texto nº17",
+      "topic": "Vascularización cerebral",
+      "prompt": "La arteria comunicante anterior participa de la formación del polígono cerebral de Willis, la misma es rama de la arteria carótida interna y la anastomosa a la arteria cerebral posterior:",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "La comunicante anterior conecta ambas cerebrales anteriores. La comunicante posterior conecta carótida interna con cerebral posterior.",
+      "kind": "vf",
+      "note": "",
+      "groups": [],
+      "source": [
+        "Texto nº17"
+      ],
+      "ref": "https://www.ncbi.nlm.nih.gov/books/NBK534861/",
+      "justify": true
+    },
+    {
+      "id": "PDF1 p11 ítem 1",
+      "topic": "Cráneo y cabeza",
+      "prompt": "El musculo Piramidal se encuentra",
+      "options": [
+        "En la región mentoniana",
+        "En la región frontal",
+        "En la región peri bucal",
+        "En la lengua"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "El músculo prócer o piramidal de la nariz está en la región nasoglabelar.",
+      "kind": "mc",
+      "note": "La opción más cercana es frontal, no una ubicación exacta.",
+      "groups": [],
+      "source": [
+        "PDF1 p11 ítem 1"
+      ],
+      "ref": "https://teachmeanatomy.info/head/osteology/skull/"
+    },
+    {
+      "id": "PDF1 p11 ítem 5",
+      "topic": "Cráneo y cabeza",
+      "prompt": "La mandíbula es el único hueso par del viscerocráneo",
+      "options": [
+        "verdadero",
+        "Falso porque el vómer también es impar",
+        "Falso porque todos los huesos del viscerocráneo son pares",
+        "Falso porque el maxilar también es impar"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "La mandíbula es impar, igual que el vómer. El enunciado dice par y es falso. La opción a es la más próxima, pero no justifica por completo el error.",
+      "kind": "vf",
+      "note": "La alternativa disponible no expresa la justificación completa; aprende el hecho anatómico, no la frase errónea.",
+      "groups": [],
+      "source": [
+        "PDF1 p11 ítem 5"
+      ],
+      "ref": "https://teachmeanatomy.info/head/osteology/skull/"
+    },
+    {
+      "id": "PDF1 p11 ítem 6",
+      "topic": "Cráneo y cabeza",
+      "prompt": "La membrana timpánica se encuentra entre el oído medio y el oído externo",
+      "options": [
+        "Verdadero",
+        "Falso porque se encuentra entre el oído interno y externo.",
+        "Falso porque se encuentra entre el oído interno y medio",
+        "Falso porque la membrana timpánica es una estructura del oído interno"
+      ],
+      "correct": [
+        0
+      ],
+      "model": "",
+      "explain": "La membrana timpánica separa el conducto auditivo externo de la cavidad timpánica.",
+      "kind": "vf",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p11 ítem 6"
+      ],
+      "ref": "https://teachmeanatomy.info/head/osteology/skull/"
+    },
+    {
+      "id": "PDF1 p12 nº15",
+      "topic": "Cráneo y cabeza",
+      "prompt": "Relaciona el accidente óseo con el hueso correspondiente: Apófisis cigomática",
+      "options": [
+        "Hueso occipital",
+        "Hueso temporal",
+        "Hueso etmoides",
+        "Hueso malar",
+        "Hueso palatino"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "El temporal tiene una apófisis cigomática.",
+      "kind": "match",
+      "note": "La apófisis cigomática se encuentra también en otros huesos (frontal y maxilar). En este pareo, la opción disponible y esperada es el temporal.",
+      "groups": [],
+      "source": [
+        "PDF1 p12 nº15"
+      ],
+      "ref": "https://teachmeanatomy.info/head/osteology/skull/"
+    },
+    {
+      "id": "PDF1 p12 nº16",
+      "topic": "Cráneo y cabeza",
+      "prompt": "Relaciona el accidente óseo con el hueso correspondiente: Agujero magno",
+      "options": [
+        "Hueso occipital",
+        "Hueso temporal",
+        "Hueso etmoides",
+        "Hueso malar",
+        "Hueso palatino"
+      ],
+      "correct": [
+        0
+      ],
+      "model": "",
+      "explain": "Se encuentra en el occipital.",
+      "kind": "match",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p12 nº16"
+      ],
+      "ref": "https://teachmeanatomy.info/head/osteology/skull/"
+    },
+    {
+      "id": "PDF1 p12 nº17",
+      "topic": "Cráneo y cabeza",
+      "prompt": "Relaciona el accidente óseo con el hueso correspondiente: Lámina cribosa",
+      "options": [
+        "Hueso occipital",
+        "Hueso temporal",
+        "Hueso etmoides",
+        "Hueso malar",
+        "Hueso palatino"
+      ],
+      "correct": [
+        2
+      ],
+      "model": "",
+      "explain": "Pertenece al etmoides.",
+      "kind": "match",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p12 nº17"
+      ],
+      "ref": "https://teachmeanatomy.info/head/osteology/skull/"
+    },
+    {
+      "id": "PDF1 p12 nº18",
+      "topic": "Cráneo y cabeza",
+      "prompt": "Relaciona el accidente óseo con el hueso correspondiente: Apófisis estiloide",
+      "options": [
+        "Hueso occipital",
+        "Hueso temporal",
+        "Hueso etmoides",
+        "Hueso malar",
+        "Hueso palatino"
+      ],
+      "correct": [
+        1
+      ],
+      "model": "",
+      "explain": "Proyección ósea del temporal.",
+      "kind": "match",
+      "note": "",
+      "groups": [],
+      "source": [
+        "PDF1 p12 nº18"
+      ],
+      "ref": "https://teachmeanatomy.info/head/osteology/skull/"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "B01",
+      "ids": [
+        "PDF1 p1 ítem 4",
+        "PDF1 p2 ítem 6",
+        "PDF1 p3 ítem 5",
+        "PDF1 p3 ítem 6",
+        "PDF1 p3 ítem 7"
+      ],
+      "topic": "Pared abdominal y región inguinal"
+    },
+    {
+      "id": "B02",
+      "ids": [
+        "PDF1 p5 ítem 4",
+        "PDF1 p5 ítem 6",
+        "PDF1 p7 ítem 3",
+        "PDF1 p9 ítem 1",
+        "PDF1 p9 ítem 2"
+      ],
+      "topic": "Pared abdominal y región inguinal"
+    },
+    {
+      "id": "B03",
+      "ids": [
+        "PDF1 p10 ítem 5",
+        "PDF2 III nº11",
+        "PDF2 p5 caso 2",
+        "PDF2 p5 abierta 3"
+      ],
+      "topic": "Pared abdominal y región inguinal"
+    },
+    {
+      "id": "B04",
+      "ids": [
+        "Texto nº2",
+        "Texto nº4",
+        "Texto nº11",
+        "Texto nº13"
+      ],
+      "topic": "Pared abdominal y región inguinal"
+    },
+    {
+      "id": "B05",
+      "ids": [
+        "PDF1 p2 ítem 3",
+        "PDF1 p3 ítem 1",
+        "PDF1 p4 ítem 2",
+        "PDF1 p4 ítem 6",
+        "PDF1 p5 ítem 3"
+      ],
+      "topic": "Peritoneo y cavidad abdominal"
+    },
+    {
+      "id": "B06",
+      "ids": [
+        "PDF1 p2 pareo 1",
+        "PDF1 p2 pareo 2",
+        "PDF1 p2 pareo 3",
+        "PDF1 p2 pareo 4",
+        "PDF1 p2 pareo 5"
+      ],
+      "topic": "Peritoneo y cavidad abdominal"
+    },
+    {
+      "id": "B07",
+      "ids": [
+        "PDF2 I nº9",
+        "PDF2 III nº5",
+        "PDF2 III nº6",
+        "PDF2 III nº12",
+        "Texto nº6"
+      ],
+      "topic": "Peritoneo y cavidad abdominal"
+    },
+    {
+      "id": "B08",
+      "ids": [
+        "PDF1 p1 ítem 5",
+        "PDF1 p3 ítem 3",
+        "PDF1 p5 ítem 1",
+        "PDF1 p6 ítem 2",
+        "PDF1 p7 ítem 1"
+      ],
+      "topic": "Estómago"
+    },
+    {
+      "id": "B09",
+      "ids": [
+        "PDF1 p9 ítem 3",
+        "PDF2 I nº1",
+        "PDF2 I nº2",
+        "PDF2 I nº3",
+        "PDF2 I nº4"
+      ],
+      "topic": "Estómago"
+    },
+    {
+      "id": "B10",
+      "ids": [
+        "PDF2 I nº6",
+        "PDF2 I nº7",
+        "PDF2 I nº8",
+        "PDF2 II nº1"
+      ],
+      "topic": "Estómago"
+    },
+    {
+      "id": "B11",
+      "ids": [
+        "PDF2 p5 caso 1",
+        "Foto Interamericana nº2",
+        "Foto Interamericana nº3",
+        "Foto Interamericana nº4"
+      ],
+      "topic": "Estómago"
+    },
+    {
+      "id": "B12",
+      "ids": [
+        "Foto Interamericana nº7",
+        "Foto Interamericana nº16",
+        "Foto Interamericana nº17",
+        "Texto nº12"
+      ],
+      "topic": "Estómago"
+    },
+    {
+      "id": "B13",
+      "ids": [
+        "PDF1 p1 ítem 6",
+        "PDF1 p2 ítem 2",
+        "PDF1 p7 ítem 2",
+        "PDF1 p9 ítem 6",
+        "PDF2 I nº10"
+      ],
+      "topic": "Duodeno y páncreas"
+    },
+    {
+      "id": "B14",
+      "ids": [
+        "PDF2 II nº2",
+        "PDF2 II nº3",
+        "PDF2 III nº3",
+        "PDF2 p4 caso",
+        "PDF2 p5 abierta 1"
+      ],
+      "topic": "Duodeno y páncreas"
+    },
+    {
+      "id": "B15",
+      "ids": [
+        "PDF2 p5 abierta 2",
+        "Foto Interamericana nº1",
+        "Foto Interamericana nº5",
+        "Foto Interamericana nº6",
+        "Foto Interamericana nº8"
+      ],
+      "topic": "Duodeno y páncreas"
+    },
+    {
+      "id": "B16",
+      "ids": [
+        "Foto Interamericana nº11",
+        "Foto Central nº17",
+        "Texto nº5",
+        "Texto nº10"
+      ],
+      "topic": "Duodeno y páncreas"
+    },
+    {
+      "id": "B17",
+      "ids": [
+        "PDF1 p3 ítem 4",
+        "PDF1 p4 ítem 1",
+        "PDF1 p5 ítem 2",
+        "PDF1 p6 ítem 4",
+        "PDF1 p6 ítem 5"
+      ],
+      "topic": "Hígado y vías biliares"
+    },
+    {
+      "id": "B18",
+      "ids": [
+        "PDF1 p7 ítem 5",
+        "PDF2 III nº2",
+        "PDF2 III nº4",
+        "PDF2 III nº7",
+        "PDF2 III nº8"
+      ],
+      "topic": "Hígado y vías biliares"
+    },
+    {
+      "id": "B19",
+      "ids": [
+        "PDF2 III nº9",
+        "PDF2 III nº14",
+        "Foto Interamericana nº19",
+        "Foto Central nº1",
+        "Foto Central nº2"
+      ],
+      "topic": "Hígado y vías biliares"
+    },
+    {
+      "id": "B20",
+      "ids": [
+        "Texto nº1",
+        "Texto nº15",
+        "Texto nº18",
+        "Texto nº19"
+      ],
+      "topic": "Hígado y vías biliares"
+    },
+    {
+      "id": "B21",
+      "ids": [
+        "PDF1 p6 ítem 1",
+        "PDF1 p9 ítem 5",
+        "PDF2 III nº10",
+        "Foto Interamericana nº14",
+        "Foto Central nº9"
+      ],
+      "topic": "Bazo"
+    },
+    {
+      "id": "B22",
+      "ids": [
+        "PDF1 p2 ítem 7",
+        "PDF1 p4 ítem 3",
+        "PDF1 p4 ítem 4",
+        "PDF1 p4 ítem 5",
+        "PDF1 p5 ítem 7"
+      ],
+      "topic": "Intestino delgado y grueso"
+    },
+    {
+      "id": "B23",
+      "ids": [
+        "PDF1 p10 ítem 1",
+        "PDF2 II nº4",
+        "PDF2 III nº1",
+        "PDF2 III nº13",
+        "Foto Interamericana nº9"
+      ],
+      "topic": "Intestino delgado y grueso"
+    },
+    {
+      "id": "B24",
+      "ids": [
+        "Foto Interamericana nº10",
+        "Foto Interamericana nº18",
+        "Foto Interamericana nº20",
+        "Foto Central nº5",
+        "Texto nº3"
+      ],
+      "topic": "Intestino delgado y grueso"
+    },
+    {
+      "id": "B25",
+      "ids": [
+        "Texto nº16",
+        "PDF1 p3 ítem 2",
+        "PDF1 p1 pareo 1",
+        "PDF1 p1 pareo 2",
+        "PDF1 p1 pareo 3"
+      ],
+      "topic": "Intestino delgado y grueso / Vascularización abdominal"
+    },
+    {
+      "id": "B26",
+      "ids": [
+        "PDF1 p1 pareo 4",
+        "PDF1 p1 pareo 5",
+        "PDF1 p1 pareo 6",
+        "Foto Interamericana nº15",
+        "Foto Central nº19"
+      ],
+      "topic": "Vascularización abdominal"
+    },
+    {
+      "id": "B27",
+      "ids": [
+        "PDF1 p1 ítem 1",
+        "PDF1 p1 ítem 2",
+        "PDF1 p1 ítem 3",
+        "PDF1 p2 ítem 1",
+        "PDF1 p2 ítem 4"
+      ],
+      "topic": "Riñones y vías urinarias"
+    },
+    {
+      "id": "B28",
+      "ids": [
+        "PDF1 p2 ítem 5",
+        "PDF1 p4 ítem 7",
+        "PDF1 p5 ítem 5",
+        "PDF1 p6 ítem 3",
+        "PDF1 p6 ítem 6"
+      ],
+      "topic": "Riñones y vías urinarias"
+    },
+    {
+      "id": "B29",
+      "ids": [
+        "PDF1 p6 ítem 7",
+        "PDF1 p7 ítem 4",
+        "PDF1 p7 ítem 7",
+        "PDF1 p7 ítem 8",
+        "PDF1 p8 ítem 1"
+      ],
+      "topic": "Riñones y vías urinarias"
+    },
+    {
+      "id": "B30",
+      "ids": [
+        "PDF1 p8 ítem 2",
+        "PDF1 p8 ítem 3",
+        "PDF2 I nº5",
+        "PDF2 I nº11",
+        "Foto Interamericana nº12"
+      ],
+      "topic": "Riñones y vías urinarias"
+    },
+    {
+      "id": "B31",
+      "ids": [
+        "Foto Interamericana nº13",
+        "Foto Central nº12",
+        "Foto Central nº13",
+        "Foto Central nº15"
+      ],
+      "topic": "Riñones y vías urinarias"
+    },
+    {
+      "id": "B32",
+      "ids": [
+        "PDF1 p11 ítem 2",
+        "PDF1 p11 ítem 4",
+        "PDF1 p11 ítem 7",
+        "PDF1 p12 ítem 1",
+        "PDF1 p12 nº19"
+      ],
+      "topic": "Neuroanatomía"
+    },
+    {
+      "id": "B33",
+      "ids": [
+        "PDF1 p11 ítem 3",
+        "PDF1 p12 nº20",
+        "Texto nº8",
+        "Texto nº9"
+      ],
+      "topic": "Meninges y ventrículos"
+    },
+    {
+      "id": "B34",
+      "ids": [
+        "PDF1 p11 ítem 8",
+        "Texto nº7",
+        "Texto nº17",
+        "PDF1 p11 ítem 1",
+        "PDF1 p11 ítem 5"
+      ],
+      "topic": "Vascularización cerebral / Cráneo y cabeza"
+    },
+    {
+      "id": "B35",
+      "ids": [
+        "PDF1 p11 ítem 6",
+        "PDF1 p12 nº15",
+        "PDF1 p12 nº16",
+        "PDF1 p12 nº17",
+        "PDF1 p12 nº18"
+      ],
+      "topic": "Cráneo y cabeza"
+    }
+  ],
+  "raw": 191,
+  "merged": 25,
+  "schema": 2
+}</script><script>
+'use strict';
+const initial=JSON.parse(document.getElementById('initial').textContent),KEY='anatomia_p2_166_v1', $=id=>document.getElementById(id), clone=x=>JSON.parse(JSON.stringify(x));
+let bank=clone(initial),state, importMode='backup';const fresh=()=>({passes:{},reviews:{},stats:{},run:null,summary:null,rounds:0,finalRounds:0,answerSeq:0});let storageOK=true;
+try{let saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved?.bank&&saved?.state){bank=saved.bank;state=saved.state}}catch(e){storageOK=false}if(!state)state=fresh();
+const currentBase=new Map(initial.questions.map(q=>[q.id,q]));
+function migrate(){
+  bank.questions=bank.questions.map(q=>currentBase.has(q.id)?{...clone(currentBase.get(q.id)),source:[...new Set([...currentBase.get(q.id).source,...(q.source||[])])]}:q);
+  bank.schema=2;
+  state.answerSeq=Number.isFinite(state.answerSeq)?state.answerSeq:Object.values(state.stats||{}).reduce((a,x)=>a+(x.seen||0),0);
+  state.finalRounds=state.finalRounds||0;
+  // In-progress feedback already graded with the old key is kept; future answers use the new key.
+  if(state.run?.mode==='final'&&state.run.filter==='adaptive'&&!state.run.adaptive)state.run.filter='all';
+}
+migrate();
+let mapQ,blocks;const refresh=()=>{mapQ=new Map(bank.questions.map(q=>[q.id,q]));blocks=bank.blocks;refreshExamStats()};refresh();
+function examSources(q){return [...new Set((q.source||[]).filter(x=>/^(Foto |Texto )/i.test(x)).map(x=>x.replace(/\s+n[º°o]?\s*\d+.*$/i,'')))]}
+function refreshExamStats(){bank.examTopics={};for(const q of bank.questions){let n=examSources(q).length;if(n)bank.examTopics[q.topic]=(bank.examTopics[q.topic]||0)+n}}
+function priority(q){let st=state.stats[q.id]||{},e=examSources(q).length,w=st.wrong||0,a=st.right||0,seq=state.answerSeq||0;
+ let topic=Math.min(3,(bank.examTopics[q.topic]||0)/5), difficulty=Math.min(12,w*2)+((w>0&&st.last===false)?5:0)+(w?4*w/Math.max(1,a+w):0);
+ let spacing=Math.min(4,Math.max(0,(seq-(st.lastSeq??0))/30));let stable=Math.min(6,(st.streak||0)*1.5);
+ return Math.max(1,3+(e?15+7*(e-1):0)+topic+difficulty+spacing-stable);
+}
+function weightedOrder(ids){return ids.map(id=>({id,key:-Math.log(Math.max(Number.EPSILON,Math.random()))/priority(mapQ.get(id))})).sort((a,b)=>a.key-b.key).map(x=>x.id)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({bank,state}));storageOK=true}catch(e){storageOK=false}$('saveStatus').textContent=storageOK?'Progreso guardado en este navegador. Exporta una copia antes de cambiar de archivo o dispositivo.':'No se pudo guardar en el navegador. Exporta el progreso antes de cerrar.'}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const normalize=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const types={mc:'Selección múltiple',vf:'Verdadero o falso',open:'Respuesta abierta / completar',match:'Pareo'};
+const complete=b=>(state.passes[b.id]||0)>=2;
+function cycles(){let result=[];for(let i=0;i<blocks.length;i+=5)result.push(blocks.slice(i,i+5));return result}
+function pending(){let cs=cycles();for(let i=0;i<cs.length;i++){let b=cs[i].find(x=>!complete(x));if(b)return {mode:'block',block:b,cycle:i};if(!state.reviews[reviewKey(cs[i])])return {mode:'review',cycle:i,ids:cs[i].flatMap(x=>x.ids)}}return {mode:'final'}}
+function reviewKey(bs){return bs.map(b=>b.id).join('|')}
+function newRun(mode,ids,blockId=null,cycle=null,filter='all'){let adaptive=mode==='final'&&filter==='adaptive';state.run={mode,ids:adaptive?weightedOrder(ids):shuffle(ids),blockId,cycle,filter,index:0,results:[],phase:'question',draft:{selected:[],text:'',justification:''},order:null};if(adaptive)state.run.adaptive={base:ids.length,extra:0,limit:Math.ceil(ids.length/2),repeats:{}};state.summary=null;save();render()}
+// Each adaptive pass covers every question; extra repetitions are inserted only after a gap.
+function scheduleRepeat(r,q,correct,st){
+ const a=r.adaptive;if(!a||q.manual||correct===null||a.extra>=a.limit)return;
+ const e=examSources(q).length,w=st.wrong||0,streak=st.streak||0,n=a.repeats[q.id]||0;
+ if(n>=2||r.ids.slice(r.index+1).includes(q.id))return;
+ // Always revisit current errors; exam questions with past errors and frequent exam topics also get a higher chance.
+ const chance=correct===false?1:e?(w&&streak<3?0.88:e>1?0.72:0.42):w&&streak<2?0.58:0;
+ if(Math.random()>=chance)return;
+ const gap=correct===false?6:12,remaining=r.ids.length-r.index-1;
+ if(remaining<Math.min(4,gap))return; // Revisit near-end questions in the next complete pass instead of immediately.
+ const pos=Math.min(r.ids.length,r.index+gap+1+Math.floor(Math.random()*4));
+ r.ids.splice(pos,0,q.id);a.repeats[q.id]=n+1;a.extra++;
+}
+function start(){let p=pending();if(p.mode==='block')newRun('block',p.block.ids,p.block.id,p.cycle);else if(p.mode==='review')newRun('review',p.ids,null,p.cycle);else startFinal('adaptive')}
+function startFinal(filter){let ids=bank.questions.filter(q=>filter==='all'||filter==='adaptive'||filter==='exams'&&examSources(q).length||filter==='errors'&&((state.stats[q.id]?.wrong||0)>0||!state.stats[q.id]?.right)||filter===q.kind).map(q=>q.id);if(!ids.length){alert('No hay preguntas para este filtro.');return}newRun('final',ids,null,null,filter)}
+function qCurrent(){return mapQ.get(state.run.ids[state.run.index])}
+function showQuestion(){const r=state.run,q=qCurrent();if(!q){state.run=null;save();render();return}if(!r.order){r.order=shuffle(q.options.map((_,i)=>i));save()}let d=r.draft,phase=r.phase,fb=phase==='feedback'||phase==='grade';let answerText=q.kind==='open'?q.model:q.correct.map(i=>q.options[i]).join(' / ');let title=r.mode==='block'?`Ciclo ${r.cycle+1} · ${r.blockId}`:r.mode==='review'?`Revisión del ciclo ${r.cycle+1}`:'Revisión final continua';
+let st=state.stats[q.id]||{},es=examSources(q);let head=`<div class="row between"><div class="eyebrow">${esc(title)}</div><span class="pill">${esc(types[q.kind])}</span></div><div class="row between small muted"><span>Pregunta ${r.index+1} / ${r.ids.length}</span><span>${esc(q.topic)}</span></div><div class="bar"><i style="width:${100*r.index/r.ids.length}%"></i></div>`;
+let options='';if(q.kind==='open'){options=`<textarea id="written" placeholder="Escribe tu respuesta en español..." ${fb?'disabled':''}>${esc(d.text)}</textarea>`}else{let multi=q.correct.length>1&&!q.any;options=`${multi?'<p class="small muted">Selecciona todas las respuestas correctas.</p>':''}<div class="options">${r.order.map((idx,j)=>{let sel=d.selected.includes(idx),cl=sel?'sel':'';if(fb&&!q.manual){if(q.correct.includes(idx))cl='right';else if(sel)cl='wrong'}return `<button class="option ${cl}" data-opt="${idx}" ${fb?'disabled':''} aria-pressed="${sel}"><span class="letter">${String.fromCharCode(65+j)}</span><span>${esc(q.options[idx])}</span></button>`}).join('')}</div>`;if(q.kind==='vf'&&q.options.length===2)options+=`<label class="small muted" for="just">Justificación (especialmente si es falso)</label><textarea id="just" class="inline-input" placeholder="Explica por qué..." ${fb?'disabled':''}>${esc(d.justification)}</textarea>`}
+let content=`${head}<div class="row small muted" style="margin-top:12px"><span class="pill">${es.length?'Examen anterior · '+es.length+' fuente(s)':'Cuestionario'}</span><span>Historial: ${st.seen||0} vistas · ${st.right||0} aciertos · ${st.wrong||0} errores</span>${r.adaptive?`<span class="pill">${es.length&&st.wrong?'Prioridad máxima: examen + errores':es.length?'Prioridad de examen':st.wrong?'Refuerzo por errores':'Cobertura general'}</span>`:''}</div><div class="question"><h1>${esc(q.prompt)}</h1>${q.manual?'<div class="notice">Fotografía incompleta: esta pregunta se conserva para estudio, pero no afecta la nota.</div>':''}</div>${options}`;
+if(!fb){content+=`<div class="actions"><button class="primary" id="submit" ${q.kind==='open'?!d.text.trim()?'disabled':'':!d.selected.length?'disabled':''}>Confirmar respuesta</button><button id="unknown">No lo sé</button></div><p class="small muted" style="margin-top:8px">Responde antes de consultar. Los errores cuentan como práctica.</p>`}
+else{let result=r.currentResult,correct=result?.correct;let heading=phase==='grade'?'Compara tu respuesta con el modelo':q.manual?'Pregunta sin calificación automática':correct?'¡Correcto!':'Respuesta incorrecta';let cl=phase==='grade'||q.manual?'':correct?'good':'bad';let why=phase==='grade'?'':q.manual?'El texto de la foto está recortado. No se asigna una clave segura.':correct?'La respuesta coincide con la clave aceptada.':'Revisa la relación anatómica que distingue la respuesta correcta de la opción elegida.';
+content+=`<div class="feedback ${cl}"><h2 class="${cl==='good'?'goodtext':cl==='bad'?'badtext':'warntext'}">${heading}</h2><div class="small muted">${esc(why)}</div><p style="margin-top:8px"><b>${q.manual?'Concepto de estudio':q.kind==='open'?'Respuesta modelo':'Respuesta correcta'}:</b> ${esc(q.manual?q.explain:answerText)}</p>${q.kind==='open'&&q.model===q.explain?'':`<p><b>Explicación:</b> ${esc(q.explain)}</p>`}${q.note?`<div class="notice"><b>Nota de revisión:</b> ${esc(q.note)}</div>`:''}<p style="margin-top:10px"><b>Clave para memorizar:</b> ${esc(mnemonic(q))}</p><div class="tag">Reforzar: ${esc(q.topic)}</div><details class="source"><summary>Origen y referencia temática</summary><div class="small">${q.source.map(esc).join(' · ')}<br><a href="${esc(q.ref)}" target="_blank" rel="noopener noreferrer">Consultar referencia anatómica (requiere internet)</a>${q.variants?.length?`<br>Variantes equivalentes conservadas: ${q.variants.map(v=>esc(v.id)).join(' · ')}`:''}</div></details></div>`;
+if(phase==='grade'){let hint=openHint(q,d.text);content+=`<p class="small muted" style="margin-top:10px">${esc(hint)}. La comprobación local por palabras no comprende todo el contexto; califica el significado completo con honestidad.</p><div class="actions"><button class="primary" id="gradeYes">Mi respuesta es correcta</button><button id="gradeNo">Incorrecta o incompleta</button></div>`}else content+=`<div class="actions"><button class="primary" id="next">${r.index+1===r.ids.length?'Ver resultado':'Siguiente pregunta'} →</button></div>`}
+$('study').innerHTML=content;
+for(let el of $('study').querySelectorAll('[data-opt]'))el.onclick=()=>{let idx=+el.dataset.opt;let multi=q.correct.length>1&&!q.any;d.selected=multi?(d.selected.includes(idx)?d.selected.filter(x=>x!==idx):[...d.selected,idx]):[idx];save();showQuestion()};if($('written'))$('written').oninput=e=>{d.text=e.target.value;save();if($('submit'))$('submit').disabled=!d.text.trim()};if($('just'))$('just').oninput=e=>{d.justification=e.target.value;save()};if($('submit'))$('submit').onclick=()=>submit(false);if($('unknown'))$('unknown').onclick=()=>submit(true);if($('gradeYes'))$('gradeYes').onclick=()=>record(true);if($('gradeNo'))$('gradeNo').onclick=()=>record(false);if($('next'))$('next').onclick=next;
+}
+function mnemonic(q){let t=normalize(q.prompt+' '+q.explain);const rules=[['bertin','Bertin = corteza; Malpighi = médula.'],['zuckerkand','Gerota delante; Zuckerkandl detrás.'],['zukerkand','Gerota delante; Zuckerkandl detrás.'],['santorini','Santorini = secundario = papila menor. Wirsung = principal = papila mayor.'],['colédoco','Cístico + hepático común → colédoco.'],['coledoco','Cístico + hepático común → colédoco.'],['calot','Cístico + hepático común + cara inferior del hígado.'],['ri olano','Media + izquierda = Riolano.'],['riolano','Cólica media + cólica izquierda = Riolano; marginal = periférica.'],['hilio renal','VAP, de adelante hacia atrás: vena, arteria, pelvis.'],['tronco celiaco','GHE: gástrica izquierda, hepática común, esplénica.'],['gastroepiploica','Menor = gástricas; mayor = gastroepiploicas.'],['ligamento inguinal','Poupart: EIAS → pubis; procede del oblicuo externo.'],['bauhin','Bauhin = ileocecal; Gerlach = apéndice; Heister = cístico.'],['comunicante','Anterior une las dos cerebrales anteriores; posterior une carótida con cerebral posterior.'],['rectouterino','Mujer = rectouterino; hombre = rectovesical.'],['rectovesical','Mujer = rectouterino; hombre = rectovesical.'],['ureter','Pelvis → ilíacos → vejiga (estrechamientos clásicos).'],['arco de douglas','Por encima de Douglas: externo + anterior del interno.'],['arcada de douglas','Por encima de Douglas: externo + anterior del interno.']];for(let [k,v] of rules)if(t.includes(k))return v;return q.explain.split(/(?<=\.)\s/)[0]}
+function openHint(q,text){let n=normalize(text),g=q.groups||[];if(!g.length)return 'Revisión manual';let found=g.filter(group=>group.some(word=>n.includes(normalize(word)))).length;return `Coincidencia orientativa: ${found}/${g.length} grupos de términos`}
+function submit(unknown){let r=state.run,q=qCurrent(),d=r.draft;if(r.phase!=='question')return;if(q.manual){record(null);return}if(unknown){record(false);return}if(q.kind==='open'){r.phase='grade';save();showQuestion();return}let c=q.any?d.selected.some(x=>q.correct.includes(x)):d.selected.length===q.correct.length&&q.correct.every(x=>d.selected.includes(x));record(c)}
+function record(correct){let r=state.run,q=qCurrent();if(!['question','grade'].includes(r.phase))return;r.currentResult={id:q.id,correct};r.results.push(r.currentResult);r.phase='feedback';let s=state.stats[q.id]||(state.stats[q.id]={right:0,wrong:0,seen:0,neutral:0});s.seen++;if(correct===true)s.right++;else if(correct===false)s.wrong++;else s.neutral++;s.last=correct;state.answerSeq=(state.answerSeq||0)+1;s.lastSeq=state.answerSeq;if(correct===true)s.streak=(s.streak||0)+1;else if(correct===false)s.streak=0;scheduleRepeat(r,q,correct,s);save();render()}
+function next(){let r=state.run;if(r.phase!=='feedback')return;if(r.index+1<r.ids.length){r.index++;r.phase='question';r.currentResult=null;r.order=null;r.draft={selected:[],text:'',justification:''};save();render();return}finish()}
+function finish(){let r=state.run,scorable=r.results.filter(x=>x.correct!==null),right=scorable.filter(x=>x.correct).length,total=scorable.length,pct=total?right/total:1,passed=pct>=.7;let s={mode:r.mode,blockId:r.blockId,cycle:r.cycle,filter:r.filter,right,total,neutral:r.results.length-total,pct,passed,wrong:r.results.filter(x=>x.correct===false).map(x=>x.id)};if(r.mode==='block'){if(passed)state.passes[r.blockId]=Math.min(2,(state.passes[r.blockId]||0)+1);s.passes=state.passes[r.blockId]||0}else if(r.mode==='review'){state.reviews[reviewKey(cycles()[r.cycle])]=true}else state.finalRounds++;state.rounds++;state.run=null;state.summary=s;save();render()}
+function showSummary(){let s=state.summary;let msg=s.mode==='block'?s.passed?(s.passes===2?'Bloque aprobado y desbloqueado':'Primera aprobación registrada'):'Repite el bloque; las aprobaciones anteriores se mantienen':s.mode==='review'?'Revisión del ciclo registrada; continúa al siguiente':'Vuelta de revisión registrada';let nextLabel=s.mode==='block'&&s.passes<2?'Repetir este bloque':pending().mode==='review'?'Iniciar revisión del ciclo':pending().mode==='final'?'Continuar revisión final':'Continuar al siguiente bloque';$('study').innerHTML=`<div class="eyebrow">Resultado de la ronda</div><div class="splash"><div class="metric ${s.pct>=.7?'goodtext':'warntext'}" style="font-size:55px">${Math.round(s.pct*100)}%</div><h1>${esc(msg)}</h1><p>${s.right} / ${s.total} aciertos ${s.neutral?`· ${s.neutral} sin calificación`:''}</p>${s.mode==='block'?`<p>Aprobaciones: <b>${s.passes}/2</b></p>`:''}<div class="actions"><button class="primary" id="resume">${nextLabel} →</button>${pending().mode==='final'?'<button id="reviewMenu">Elegir modo de revisión</button>':''}</div></div>${s.wrong.length?`<details open><summary>Preguntas que debes reforzar (${s.wrong.length})</summary><div class="stack" style="margin-top:10px">${s.wrong.map(id=>{let q=mapQ.get(id);return `<div class="small"><b>${esc(q.prompt)}</b><br>${esc(q.kind==='open'?q.model:q.correct.map(i=>q.options[i]).join(' / '))}<br><span class="muted">${esc(q.explain)}</span></div>`}).join('')}</div></details>`:''}`;$('resume').onclick=start;if($('reviewMenu'))$('reviewMenu').onclick=()=>{state.summary=null;save();render()}}
+function showHome(){let p=pending();if(p.mode==='final'){$('study').innerHTML=`<div class="eyebrow">Todos los bloques completados</div><div class="splash"><h1>Revisión final infinita</h1><p>Modo adaptativo recomendado: cubre todo el banco, adelanta las preguntas de exámenes y repite los errores con separación. Cada vuelta incluye todas las preguntas; los refuerzos adicionales se ajustan a tu desempeño.</p><div class="actions"><button class="primary" data-mode="adaptive">Revisión inteligente · todo el banco</button><button data-mode="exams">Exámenes anteriores (${bank.questions.filter(q=>examSources(q).length).length})</button><button data-mode="errors">Mis errores y pendientes</button><button data-mode="all">Todo el banco sin refuerzos (${bank.questions.length})</button></div><div class="actions">${Object.entries(types).map(([k,v])=>`<button data-mode="${k}">${v}</button>`).join('')}</div></div>`;for(let b of $('study').querySelectorAll('[data-mode]'))b.onclick=()=>startFinal(b.dataset.mode);return}let isBlock=p.mode==='block';$('study').innerHTML=`<div class="eyebrow">${isBlock?'Siguiente bloque':'Revisión obligatoria'}</div><div class="splash"><h1>${isBlock?`${esc(p.block.id)} · ${esc(p.block.topic)}`:`Ciclo ${p.cycle+1} · Revisión`}</h1><p class="muted">${isBlock?`${p.block.ids.length} preguntas · ${state.passes[p.block.id]||0}/2 aprobaciones · mínimo 70%`:`${p.ids.length} preguntas ya estudiadas, solo de este ciclo.`}</p><p>Responde una pregunta por vez. Recibe la explicación y avanza automáticamente cuando completes el requisito.</p><div class="actions"><button class="primary" id="start">${isBlock?'Iniciar bloque':'Iniciar revisión'} →</button></div></div><div class="small muted">Las preguntas abiertas tienen un modelo de respuesta y evaluación manual asistida. Los enunciados ambiguos incluyen notas. No contiene imágenes.</div>`;$('start').onclick=start}
+function render(){let cs=cycles(),done=blocks.filter(complete).length,seen=Object.values(state.stats).filter(x=>x.seen>0).length,total=bank.questions.length,allStats=Object.values(state.stats),right=allStats.reduce((a,x)=>a+x.right,0),wrong=allStats.reduce((a,x)=>a+x.wrong,0),reviewCount=cs.filter(c=>state.reviews[reviewKey(c)]).length,p=pending();$('progressText').textContent=`${Math.round(done/blocks.length*100)}%`;$('total').textContent=`${done}/${blocks.length} bloques`;$('progressBar').style.width=done/blocks.length*100+'%';$('statsLine').textContent=`${seen}/${total} preguntas vistas · ${reviewCount}/${cs.length} revisiones`;$('metrics').innerHTML=`<div><div class="small muted">Aciertos totales</div><div class="metric">${right+wrong?Math.round(right/(right+wrong)*100)+'%':'—'}</div></div><div><div class="small muted">Preguntas dominadas*</div><div class="metric">${allStats.filter(s=>s.right>=2&&s.last===true).length}</div></div><div><div class="small muted">Ciclos revisados</div><div class="metric">${reviewCount}/${cs.length}</div></div>`;$('map').innerHTML=cs.map((c,i)=>`<div class="cycle"><div class="row between small"><b>Ciclo ${i+1}</b><span class="muted">${c.reduce((a,b)=>a+b.ids.length,0)} preg.</span></div><div class="blocks">${c.map(b=>`<span class="block ${complete(b)?'done':p.block?.id===b.id?'active':''}" title="${esc(b.topic)} · ${b.ids.length} preguntas · ${state.passes[b.id]||0}/2 aprobaciones">${esc(b.id)}<br>${state.passes[b.id]||0}/2</span>`).join('')}</div><div class="tag">${state.reviews[reviewKey(c)]?'✓ Revisión realizada':'Revisión pendiente'}</div></div>`).join('');let w={};for(let q of bank.questions){let s=state.stats[q.id];if(s?.wrong){w[q.topic]=(w[q.topic]||0)+s.wrong}}$('weak').innerHTML=Object.keys(w).length?Object.entries(w).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([t,n])=>`<div class="row between"><span>${esc(t)}</span><b>${n}</b></div>`).join(''):'Aún sin errores registrados.';$('weak').innerHTML+=`<details><summary>Prioridad en exámenes anteriores</summary>${Object.entries(bank.examTopics).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`<div class="row between"><span>${esc(t)}</span><b>${n}</b></div>`).join('')}<p>Frecuencia según las pruebas aportadas; no predice con certeza el examen.</p></details><details><summary>Preguntas prioritarias para reforzar</summary>${bank.questions.filter(q=>(state.stats[q.id]?.wrong||0)>0).sort((a,b)=>priority(b)-priority(a)).slice(0,8).map(q=>`<div style="margin:8px 0"><b>${esc(q.prompt)}</b><br>${state.stats[q.id].wrong} errores · ${state.stats[q.id].right} aciertos${examSources(q).length?' · Examen anterior':''}</div>`).join('')||'Sin errores registrados.'}</details>`;let count=Object.keys(types).map(k=>`${bank.questions.filter(q=>q.kind===k).length} ${types[k].toLowerCase()}`).join(' · ');$('info').innerHTML=`<p>${count}.</p><p>35 bloques iniciales · 7 ciclos. Cada bloque requiere dos rondas aprobadas (no consecutivas), mínimo 70%. Las revisiones intermedias son una sola vuelta sin nota mínima, exclusivamente de ese ciclo. *Dominada = al menos dos aciertos individuales y el último correcto.</p><p>Banco base: 191 ítems textuales de dos PDF, seis fotos y texto; 25 repeticiones agrupadas. Se conservan variantes en metadatos. Las imágenes se estudian fuera del programa. Una pregunta fotográfica recortada no puntúa. Las notas de clase que no son preguntas quedan fuera del banco.</p><p>Enunciados dudosos llevan avisos. Las respuestas abiertas se califican por comparación con un modelo; los términos son una sugerencia, no un corrector semántico perfecto. La justificación de V/F se compara con la explicación.</p><p>Bibliografía guía: <a href="https://www.medicapanamericana.com/es-PY/libros/coleccion-latarjet-anatomia-humana-2-tomos-2-tomos-5a-edicion" target="_blank" rel="noopener noreferrer">Latarjet y Ruiz Liard, Anatomía humana, 5.ª edición (2019), Panamericana</a>. Se prioriza la terminología de la cátedra; se contrastaron puntos conflictivos con fuentes anatómicas accesibles, entre ellas NCBI Bookshelf. No se tuvo acceso íntegro verificado a ambos tomos para una comprobación página por página ni a una clave docente oficial. Las notas distinguen ambigüedades y variantes.</p><p>La revisión final inteligente cubre el banco completo; pondera procedencia de examen, recurrencia en las pruebas y errores propios; intercala refuerzos con separación y limita las repeticiones extras para no omitir preguntas. La frecuencia observada no garantiza qué se preguntará. Para añadir otra prueba, exporta el progreso y pide un banco JSON compatible. Añadir banco agrega los ítems al final sin cambiar los bloques existentes. Importar restaura una copia de seguridad.</p>`;if(state.run)showQuestion();else if(state.summary)showSummary();else showHome();save()}
+function download(obj,name){let u=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+$('export').onclick=()=>download({version:2,bank,state},'Anatomia_P2_progreso.json');$('downloadBank').onclick=()=>download(bank,'Anatomia_P2_banco.json');$('import').onclick=()=>{importMode='backup';$('file').click()};$('add').onclick=()=>{importMode='add';$('file').click()};
+function validate(b){if(!b||!Array.isArray(b.questions)||!b.questions.length||!Array.isArray(b.blocks))throw Error('Formato de banco inválido');let ids=new Set();for(let q of b.questions){if(typeof q.id!=='string'||!q.id||ids.has(q.id)||!types[q.kind]||typeof q.prompt!=='string'||typeof q.explain!=='string'||!Array.isArray(q.options)||!Array.isArray(q.correct)||!Array.isArray(q.source)||typeof q.topic!=='string')throw Error('Pregunta inválida: '+q.id);if(q.kind!=='open'&&(!q.correct.length||q.correct.some(i=>!Number.isInteger(i)||i<0||i>=q.options.length)))throw Error('Clave inválida: '+q.id);ids.add(q.id)}let all=b.blocks.flatMap(x=>x.ids);if(all.length!==ids.size||new Set(all).size!==ids.size||all.some(id=>!ids.has(id)))throw Error('Distribución de bloques inválida')}
+$('file').onchange=async e=>{try{let f=e.target.files[0];if(!f)return;let j=JSON.parse(await f.text());if(importMode==='backup'){validate(j.bank);if(!j.state||typeof j.state.passes!=='object'||typeof j.state.stats!=='object'||typeof j.state.reviews!=='object')throw Error('Progreso inválido');if(!confirm('¿Restaurar esta copia de progreso?'))return;bank=j.bank;state=j.state;migrate();refresh()}else{let qs=j.questions||j.bank?.questions;if(!Array.isArray(qs))throw Error('Se esperaba un archivo con questions');let known=new Set(bank.questions.map(q=>q.id));let existingText=new Set(bank.questions.map(q=>normalize(q.prompt)+'|'+q.options.map(normalize).sort().join('|')));let trial=clone(bank),added=[],linked=0;let signature=q=>normalize(q.prompt)+'|'+(q.options||[]).map(normalize).sort().join('|');for(const q of qs){let prev=trial.questions.find(x=>x.id===q.id||signature(x)===signature(q));if(prev){let sources=[...new Set([...(prev.source||[]),...(q.source||[])])];if(sources.length>prev.source.length){prev.source=sources;linked++}continue}added.push(q);trial.questions.push(q)}if(!added.length&&!linked){alert('No hay preguntas nuevas ni nuevas fuentes.');return}let sorted=added.slice().sort((a,b)=>a.topic.localeCompare(b.topic));for(let i=0;i<sorted.length;i+=5){let list=sorted.slice(i,i+5);trial.blocks.push({id:'B'+String(trial.blocks.length+1).padStart(2,'0'),ids:list.map(q=>q.id),topic:[...new Set(list.map(q=>q.topic))].join(' / ')})}validate(trial);if(!confirm(`Añadir ${added.length} preguntas al final y registrar ${linked} coincidencias de fuente, sin modificar los bloques existentes?`))return;bank=trial;refresh();if(state.run?.mode==='final'){state.run=null;state.summary=null}else if(state.summary?.mode==='final')state.summary=null;alert(`${added.length} preguntas añadidas; ${linked} coincidencias de fuente registradas.`)}save();render()}catch(err){alert('No se pudo importar: '+err.message)}finally{e.target.value=''}};
+$('reset').onclick=()=>{if(confirm('¿Eliminar todo el progreso? Exporta una copia antes de reiniciar.')){state=fresh();save();render()}};
+function timer(){let ms=new Date('2026-11-27T20:00:00-03:00').getTime()-Date.now();if(ms<=0){$('timer').textContent='Hora del examen alcanzada';return}let h=Math.floor(ms/3600000),m=Math.floor(ms/60000)%60;$('timer').textContent=`${Math.floor(h/24)} d · ${h%24} h · ${m} min restantes`}timer();setInterval(timer,30000);validate(bank);render();
+</script></body></html>
